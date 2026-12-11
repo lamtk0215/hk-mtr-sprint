@@ -1,5 +1,7 @@
 # 我嘅訴求係返工！：港島線極限衝刺
 
+🎮 **即刻開玩（手機 Live Demo）**：👉 [https://lamtk0215.github.io/hk-mtr-sprint/](https://lamtk0215.github.io/hk-mtr-sprint/)
+
 地道香港風格手機優先避障衝刺小遊戲（單一 HTML 檔案：HTML5 Canvas + Vanilla JS + CSS + Web Audio API）。
 
 ## 手機操作
