@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>我嘅訴求係返工！：港島線極限衝刺</title>
+<style>
+  :root {
+    --mtr-blue: #0075c2;
+    --mtr-orange: #e86b24;
+    --mtr-red: #d92b2b;
+    --mtr-yellow: #ffd400;
+    --mtr-silver: #cfd8dc;
+    --bg-dark: #0b0f17;
+    --panel-bg: rgba(14, 21, 32, 0.96);
+    --text-main: #f5f7fa;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    overflow: hidden;
+    overscroll-behavior: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #game-shell {
+    position: relative;
+    width: min(100vw, 480px);
+    height: 100dvh;
+    max-height: 920px;
+    background: #111822;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (min-width: 520px) {
+    #game-shell {
+      height: min(96dvh, 860px);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 0 2px rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  /* Top HUD */
+  #hud {
+    display: none;
+    background: linear-gradient(180deg, #0b192c 0%, #10243e 100%);
+    border-bottom: 3px solid var(--mtr-blue);
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 7px;
+    z-index: 10;
+    flex-shrink: 0;
+  }
+
+  .hud-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .hud-map-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hud-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--mtr-orange);
+    flex-shrink: 0;
+    box-shadow: 0 0 8px currentColor;
+  }
+
+  .hud-controls-mini {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .mini-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #fff;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .mini-btn:active { background: rgba(255, 255, 255, 0.3); }
+
+  .hud-stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .hud-box {
+    background: rgba(0, 0, 0, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 4px 6px;
+  }
+
+  .hud-label {
+    font-size: 10px;
+    color: #9bb4d0;
+    display: block;
+    line-height: 1.1;
+  }
+
+  .hud-val {
+    font-size: 17px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+
+  .hud-val.danger {
+    color: #ff4d4d;
+    animation: pulseDanger 0.45s infinite alternate;
+  }
+
+  @keyframes pulseDanger {
+    from { transform: scale(1); text-shadow: 0 0 4px #ff4d4d; }
+    to { transform: scale(1.08); text-shadow: 0 0 12px #ff1a1a; }
+  }
+
+  .progress-wrap {
+    margin-top: 6px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  #progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00c6ff, #00e676, #ffd400);
+    border-radius: 99px;
+    transition: width 0.08s linear;
+  }
+
+  /* Canvas container */
+  #canvas-wrap {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+  }
+
+  /* Mobile thumb guide bar at bottom */
+  #touch-hint {
+    position: absolute;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.65);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 99px;
+    pointer-events: none;
+    white-space: nowrap;
+    border: 1px solid rgba(255, 212, 0, 0.45);
+    display: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Overlays (Menu & Result) */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--panel-bg);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .overlay.hidden {
+    display: none;
+  }
+
+  .title-banner {
+    text-align: center;
+    margin-bottom: 10px;
+    padding: 12px 10px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #005ea8 0%, #0075c2 55%, #004178 100%);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 20px rgba(0, 117, 194, 0.35);
+    position: relative;
+  }
+
+  .title-banner::after {
+    content: "港島線 ISLAND LINE";
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-size: 9px;
+    font-weight: 800;
+    background: rgba(0,0,0,0.35);
+    padding: 2px 6px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    color: #bfe4ff;
+  }
+
+  .game-title {
+    margin: 6px 0 2px;
+    font-size: 21px;
+    font-weight: 900;
+    color: #ffd400;
+    text-shadow: 2px 2px 0 #00274c;
+    line-height: 1.25;
+  }
+
+  .game-subtitle {
+    margin: 0;
+    font-size: 12px;
+    color: #e2f1ff;
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #8ec5ff;
+    letter-spacing: 0.8px;
+    margin: 8px 0 6px;
+  }
+
+  .card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .choice-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 11px 12px;
+    cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    text-align: left;
+    color: #fff;
+  }
+
+  .choice-card:active {
+    transform: scale(0.98);
+  }
+
+  .choice-card.selected {
+    background: rgba(0, 117, 194, 0.28);
+    border-color: var(--mtr-yellow);
+    box-shadow: 0 0 0 1px var(--mtr-yellow), 0 4px 14px rgba(255, 212, 0, 0.2);
+  }
+
+  .choice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+  }
+
+  .choice-name {
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffd400;
+  }
+
+  .choice-desc {
+    font-size: 12px;
+    color: #c2d2e4;
+    line-height: 1.38;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .controls-info {
+    margin-top: 10px;
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12px;
+    color: #d0deee;
+    line-height: 1.45;
+  }
+
+  .controls-info b {
+    color: #ffd400;
+  }
+
+  .primary-btn {
+    margin-top: 12px;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffd400 0%, #ff9d00 100%);
+    color: #161616;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(255, 180, 0, 0.35);
+    transition: transform 0.1s ease;
+  }
+
+  .primary-btn:active { transform: scale(0.97); }
+
+  .secondary-btn {
+    margin-top: 10px;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .secondary-btn:active { background: rgba(255, 255, 255, 0.18); }
+
+  /* Result Screen */
+  .result-card {
+    margin: auto 0;
+    background: rgba(12, 20, 32, 0.96);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .result-status {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  .result-status.win { background: rgba(0, 230, 118, 0.2); color: #00e676; border: 1px solid #00e676; }
+  .result-status.lose { background: rgba(255, 77, 77, 0.2); color: #ff6b6b; border: 1px solid #ff6b6b; }
+
+  .grade-badge {
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 1;
+    margin: 6px 0;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.6);
+  }
+
+  .grade-title {
+    font-size: 21px;
+    font-weight: 900;
+    color: #ffd400;
+    margin: 4px 0 6px;
+  }
+
+  .grade-comment {
+    font-size: 13px;
+    color: #b7c9de;
+    margin-bottom: 14px;
+  }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .stat-item {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 9px;
+  }
+
+  .stat-item .k {
+    font-size: 11px;
+    color: #8fa6c2;
+    display: block;
+  }
+
+  .stat-item .v {
+    font-size: 18px;
+    font-weight: 900;
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+<div id="game-shell">
+  <!-- Top HUD -->
+  <div id="hud">
+    <div class="hud-top-row">
+      <div class="hud-map-badge">
+        <span class="hud-dot" id="hud-dot"></span>
+        <span id="hud-map-name">北角站短跑路線</span>
+      </div>
+      <div class="hud-controls-mini">
+        <button class="mini-btn" id="btn-mute" title="開關音效">🔊</button>
+        <button class="mini-btn" id="btn-menu">主頁</button>
+      </div>
+    </div>
+    <div class="hud-stats-row">
+      <div class="hud-box">
+        <span class="hud-label">剩餘時間</span>
+        <span class="hud-val" id="hud-time">20.0s</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">香港人素質分</span>
+        <span class="hud-val" id="hud-score">1000</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">目前速度</span>
+        <span class="hud-val" id="hud-speed">12 km/h</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div id="progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- Game Canvas -->
+  <div id="canvas-wrap">
+    <canvas id="game-canvas" width="480" height="720"></canvas>
+    <div id="touch-hint">👆 手指按住左右拖動換線＋衝刺｜放手扮乖步行！</div>
+  </div>
+
+  <!-- Start Menu Overlay -->
+  <div id="menu-overlay" class="overlay">
+    <div class="title-banner">
+      <div class="game-title">我嘅訴求係返工！<br>港島線極限衝刺</div>
+      <div class="game-subtitle">手機單指極速操作・避開路人與港鐵職員執法</div>
+    </div>
+
+    <div class="section-title">📍 一、選擇地點關卡</div>
+    <div class="card-list" id="map-choices">
+      <button class="choice-card selected" data-map="northpoint">
+        <div class="choice-header">
+          <span class="choice-name">🟧 北角站短跑路線</span>
+          <span class="tag">限時 20 秒</span>
+        </div>
+        <div class="choice-desc">橙色馬賽克磚牆・超短距離但人潮對沖極密，列車關門警號倒數！</div>
+      </button>
+      <button class="choice-card" data-map="central">
+        <div class="choice-header">
+          <span class="choice-name">⬜ 中環站超長電梯</span>
+          <span class="tag">限時 45 秒</span>
+        </div>
+        <div class="choice-desc">銀色長廊＋並排超長扶手電梯！行左邊雙倍加速，右邊塞死，電梯撞人重罰！</div>
+      </button>
+      <button class="choice-card" data-map="taikoo">
+        <div class="choice-header">
+          <span class="choice-name">⬜ 太古無限輪迴室內行人路</span>
+          <span class="tag">限時 60 秒</span>
+        </div>
+        <div class="choice-desc">冷氣白光＋無盡太古坊指標牌！每過指標牌加速，小心 3 人並排傾偈陣！</div>
+      </button>
+    </div>
+
+    <div class="section-title">⏰ 二、選擇時段模式</div>
+    <div class="mode-grid" id="mode-choices">
+      <button class="choice-card selected" data-mode="morning">
+        <div class="choice-header">
+          <span class="choice-name">🌅 朝早返工</span>
+        </div>
+        <div class="choice-desc"><b>08:50</b> 標準人流<br>「我嘅訴求係返工！！」</div>
+      </button>
+      <button class="choice-card" data-mode="evening">
+        <div class="choice-header">
+          <span class="choice-name">🌆 準時放工</span>
+        </div>
+        <div class="choice-desc"><b>18:01</b> NPC 提速 1.3x<br>「放工大過天！」</div>
+      </button>
+    </div>
+
+    <div class="controls-info">
+      <b>📱 手機單指玩法：</b><b>手指按住螢幕</b> 即極速衝刺，<b>左右拖動手指</b> 即時切換線道！見到 <b>螢光背心港鐵職員</b> 即刻 <b>放開手指</b>「扮乖步行」！<br>
+      <b>💻 電腦鍵盤：</b><b>← / →</b> 換線，按住 <b>↑</b> 或 <b>空白鍵</b> 衝刺。
+    </div>
+
+    <button class="primary-btn" id="btn-start">🚇 嘟八達通・即刻衝刺！</button>
+  </div>
+
+  <!-- Result Overlay -->
+  <div id="result-overlay" class="overlay hidden">
+    <div class="result-card">
+      <div class="result-status win" id="res-status">成功衝過閘機！</div>
+      <div class="grade-badge" id="res-grade">S</div>
+      <div class="grade-title" id="res-title">港鐵傳說・禮貌閃電俠</div>
+      <div class="grade-comment" id="res-comment">全港打工仔嘅典範，快得嚟又有禮貌！</div>
+
+      <div class="result-stats">
+        <div class="stat-item">
+          <span class="k">香港人素質分</span>
+          <span class="v" id="res-score">1120</span>
+        </div>
+        <div class="stat-item">
+          <span class="k">剩餘時間</span>
+          <span class="v" id="res-time">6.4s</span>
+        </div>
+        <div class="stat-item">
+          <span class="k">唔該借借 (Near Miss)</span>
+          <span class="v" id="res-nearmiss">8 次</span>
+        </div>
+        <div class="stat-item">
+          <span class="k">撞人 / 職員罰單</span>
+          <span class="v" id="res-hits">0 / 0</span>
+        </div>
+      </div>
+
+      <button class="primary-btn" id="btn-retry">🔥 再衝一局</button>
+      <button class="secondary-btn" id="btn-back-menu">📍 轉地圖 / 時段</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================
+  // 1. Web Audio API Synthesizer (Pure JS, zero external files)
+  // =========================================================
+  class SoundFX {
+    constructor() {
+      this.ctx = null;
+      this.muted = false;
+    }
+
+    init() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) this.ctx = new AudioCtx();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume();
+      }
+    }
+
+    toggleMute() {
+      this.muted = !this.muted;
+      return this.muted;
+    }
+
+    playOctopus() {
+      if (this.muted || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1180, now);
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    }
+
+    playFootstep(sprinting) {
+      if (this.muted || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(sprinting ? 170 : 120, now);
+      osc.frequency.exponentialRampToValueAtTime(45, now + 0.045);
+      gain.gain.setValueAtTime(sprinting ? 0.07 : 0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    }
+
+    playHit() {
+      if (this.muted || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(180, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
+      gain.gain.setValueAtTime(0.28, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    }
+
+    playWhistle(heavy = true) {
+      if (this.muted || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const dur = heavy ? 0.48 : 0.26;
+      const osc = this.ctx.createOscillator();
+      const lfo = this.ctx.createOscillator();
+      const lfoGain = this.ctx.createGain();
+      const gain = this.ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(heavy ? 3150 : 2750, now);
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(34, now);
+      lfoGain.gain.setValueAtTime(140, now);
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(heavy ? 0.24 : 0.16, now + 0.03);
+      gain.gain.setValueAtTime(heavy ? 0.22 : 0.14, now + dur - 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+
+      osc.start(now);
+      lfo.start(now);
+      osc.stop(now + dur + 0.02);
+      lfo.stop(now + dur + 0.02);
+    }
+
+    playDoorBeep() {
+      if (this.muted || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(880, now);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    }
+
+    playNearMiss() {
+      if (this.muted || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      [660, 990].forEach((freq, i) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.055);
+        gain.gain.setValueAtTime(0.11, now + i * 0.055);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.12);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now + i * 0.055);
+        osc.stop(now + i * 0.055 + 0.13);
+      });
+    }
+
+    playWin() {
+      if (this.muted || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.09);
+        gain.gain.setValueAtTime(0.16, now + i * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.25);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now + i * 0.09);
+        osc.stop(now + i * 0.09 + 0.26);
+      });
+    }
+  }
+
+  const sfx = new SoundFX();
+
+  // =========================================================
+  // 2. Game Configuration & Constants
+  // =========================================================
+  const CANVAS_W = 480;
+  const CANVAS_H = 720;
+  const WALL_W = 46;
+  const TRACK_X = WALL_W;
+  const TRACK_W = CANVAS_W - WALL_W * 2; // 388
+  const NUM_LANES = 4;
+  const LANE_W = TRACK_W / NUM_LANES; // 97
+  const PLAYER_Y = 555; // Slightly higher so mobile thumb doesn't block player view
+
+  const laneCenterX = (lane) => TRACK_X + LANE_W * (lane + 0.5);
+
+  const MAPS = {
+    northpoint: {
+      id: 'northpoint',
+      name: '北角站短跑路線',
+      dotColor: '#e86b24',
+      timeLimit: 20,
+      targetDistance: 5600,
+      baseWalkSpeed: 220,
+      baseSprintSpeed: 400,
+      spawnInterval: 0.42,
+      finishLabel: '北角站 2號月台 列車車門',
+      stationTag: '北角 North Point'
+    },
+    central: {
+      id: 'central',
+      name: '中環站超長電梯',
+      dotColor: '#b0bec5',
+      timeLimit: 45,
+      targetDistance: 13800,
+      baseWalkSpeed: 215,
+      baseSprintSpeed: 385,
+      spawnInterval: 0.58,
+      finishLabel: '中環站 畢打街閘機',
+      stationTag: '中環 Central'
+    },
+    taikoo: {
+      id: 'taikoo',
+      name: '太古無限輪迴室內行人路',
+      dotColor: '#29b6f6',
+      timeLimit: 60,
+      targetDistance: 21500,
+      baseWalkSpeed: 225,
+      baseSprintSpeed: 395,
+      spawnInterval: 0.62,
+      finishLabel: '太古坊 寫字樓大堂',
+      stationTag: '太古坊 Taikoo Place'
+    }
+  };
+
+  const TAIKOO_SIGNS = [
+    '太古坊 Taikoo Place ↑',
+    '德宏大廈 Devon House →',
+    '多盛大廈 Dorset House ←',
+    '港島東中心 One Island East ↑',
+    '林肯大廈 Lincoln House →',
+    '太古城中心 Cityplaza ←',
+    '康橋大廈 Cambridge House ↑'
+  ];
+
+  // =========================================================
+  // 3. DOM Elements & Menu Selection
+  // =========================================================
+  const canvas = document.getElementById('game-canvas');
+  const ctx = canvas.getContext('2d');
+
+  const hud = document.getElementById('hud');
+  const hudDot = document.getElementById('hud-dot');
+  const hudMapName = document.getElementById('hud-map-name');
+  const hudTime = document.getElementById('hud-time');
+  const hudScore = document.getElementById('hud-score');
+  const hudSpeed = document.getElementById('hud-speed');
+  const progressBar = document.getElementById('progress-bar');
+  const touchHint = document.getElementById('touch-hint');
+
+  const menuOverlay = document.getElementById('menu-overlay');
+  const resultOverlay = document.getElementById('result-overlay');
+
+  let selectedMapId = 'northpoint';
+  let selectedMode = 'morning';
+
+  document.querySelectorAll('#map-choices .choice-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#map-choices .choice-card').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedMapId = btn.dataset.map;
+    });
+  });
+
+  document.querySelectorAll('#mode-choices .choice-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#mode-choices .choice-card').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedMode = btn.dataset.mode;
+    });
+  });
+
+  document.getElementById('btn-mute').addEventListener('click', (e) => {
+    const muted = sfx.toggleMute();
+    e.target.textContent = muted ? '🔇' : '🔊';
+  });
+
+  document.getElementById('btn-menu').addEventListener('click', () => {
+    stopGameToMenu();
+  });
+
+  document.getElementById('btn-start').addEventListener('click', () => {
+    sfx.init();
+    sfx.playOctopus();
+    startGame();
+  });
+
+  document.getElementById('btn-retry').addEventListener('click', () => {
+    sfx.init();
+    sfx.playOctopus();
+    startGame();
+  });
+
+  document.getElementById('btn-back-menu').addEventListener('click', () => {
+    stopGameToMenu();
+  });
+
+  // =========================================================
+  // 4. Game State
+  // =========================================================
+  let state = null;
+  let rafId = null;
+  let lastTs = 0;
+
+  function createInitialState() {
+    const map = MAPS[selectedMapId];
+    return {
+      running: true,
+      map,
+      mode: selectedMode,
+      npcSpeedMult: selectedMode === 'evening' ? 1.3 : 1.0,
+      timeLeft: map.timeLimit,
+      score: 1000,
+      distance: 0,
+      speed: map.baseWalkSpeed,
+      taikooSignCount: 0,
+      nextTaikooSignDist: 1600,
+      player: {
+        lane: 1,
+        x: laneCenterX(1),
+        y: PLAYER_Y,
+        isSprinting: false,
+        animPhase: 0,
+        invulnTimer: 0,
+        bubbleText: '',
+        bubbleTimer: 0,
+        bubbleColor: '#ffffff'
+      },
+      npcs: [],
+      staffs: [],
+      floatingTexts: [],
+      spawnTimer: 0.4,
+      staffSpawnDist: 1400,
+      footstepTimer: 0,
+      doorBeepSubTimer: 0,
+      shakeTimer: 0,
+      shakeMag: 0,
+      nearMissCount: 0,
+      hitCount: 0,
+      staffPenaltyCount: 0,
+      escalatorActive: false,
+      escalatorBannerTimer: 0,
+      touchActive: false
+    };
+  }
+
+  function isCentralEscalator(dist) {
+    if (!state || state.map.id !== 'central') return false;
+    return (
+      (dist >= 1200 && dist <= 4800) ||
+      (dist >= 6000 && dist <= 10000) ||
+      (dist >= 11000 && dist <= 13100)
+    );
+  }
+
+  function startGame() {
+    menuOverlay.classList.add('hidden');
+    resultOverlay.classList.add('hidden');
+    hud.style.display = 'block';
+    touchHint.style.display = 'block';
+
+    state = createInitialState();
+    hudDot.style.background = state.map.dotColor;
+    hudMapName.textContent = `${state.map.name} (${state.mode === 'morning' ? '08:50' : '18:01'})`;
+
+    lastTs = performance.now();
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function stopGameToMenu() {
+    if (state) state.running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    hud.style.display = 'none';
+    touchHint.style.display = 'none';
+    resultOverlay.classList.add('hidden');
+    menuOverlay.classList.remove('hidden');
+  }
+
+  // =========================================================
+  // 5. Controls (Mobile Finger Drag + Keyboard)
+  // =========================================================
+  function moveLane(dir) {
+    if (!state || !state.running) return;
+    state.player.lane = Math.max(0, Math.min(NUM_LANES - 1, state.player.lane + dir));
+  }
+
+  function setLaneFromClientX(clientX) {
+    if (!state || !state.running) return;
+    const rect = canvas.getBoundingClientRect();
+    const canvasX = ((clientX - rect.left) / rect.width) * CANVAS_W;
+    const rel = (canvasX - TRACK_X) / TRACK_W;
+    const lane = Math.max(0, Math.min(NUM_LANES - 1, Math.floor(rel * NUM_LANES)));
+    state.player.lane = lane;
+  }
+
+  // Keyboard support
+  window.addEventListener('keydown', (e) => {
+    if (!state || !state.running) return;
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+      e.preventDefault();
+      moveLane(-1);
+    } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+      e.preventDefault();
+      moveLane(1);
+    } else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') {
+      e.preventDefault();
+      state.player.isSprinting = true;
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    if (!state) return;
+    if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') {
+      state.player.isSprinting = false;
+    }
+  });
+
+  // Mobile-first Touch & Pointer Drag (手指按住左右移動即時跟隨 + 衝刺)
+  canvas.addEventListener('touchstart', (e) => {
+    if (!state || !state.running) return;
+    e.preventDefault();
+    sfx.init();
+    const t = e.touches[0];
+    state.touchActive = true;
+    state.player.isSprinting = true;
+    setLaneFromClientX(t.clientX);
+  }, { passive: false });
+
+  canvas.addEventListener('touchmove', (e) => {
+    if (!state || !state.running) return;
+    e.preventDefault();
+    const t = e.touches[0];
+    setLaneFromClientX(t.clientX);
+  }, { passive: false });
+
+  canvas.addEventListener('touchend', (e) => {
+    if (!state) return;
+    if (e.touches.length === 0) {
+      state.touchActive = false;
+      state.player.isSprinting = false;
+    }
+  });
+
+  canvas.addEventListener('touchcancel', () => {
+    if (state) {
+      state.touchActive = false;
+      state.player.isSprinting = false;
+    }
+  });
+
+  // Mouse drag support too (for testing mobile drag on desktop)
+  let mouseDown = false;
+  canvas.addEventListener('mousedown', (e) => {
+    if (!state || !state.running) return;
+    sfx.init();
+    mouseDown = true;
+    state.touchActive = true;
+    state.player.isSprinting = true;
+    setLaneFromClientX(e.clientX);
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!mouseDown || !state || !state.running) return;
+    setLaneFromClientX(e.clientX);
+  });
+  window.addEventListener('mouseup', () => {
+    if (!mouseDown) return;
+    mouseDown = false;
+    if (state) {
+      state.touchActive = false;
+      state.player.isSprinting = false;
+    }
+  });
+
+  // =========================================================
+  // 6. Spawning NPCs & MTR Staff
+  // =========================================================
+  function spawnNPCWave() {
+    const mapId = state.map.id;
+    const onEscalator = isCentralEscalator(state.distance + 450);
+
+    if (onEscalator) {
+      const rightLane = Math.random() < 0.5 ? 2 : 3;
+      state.npcs.push(createNPC('stander', rightLane, -60, 0));
+      if (Math.random() < 0.65) {
+        const otherRight = rightLane === 2 ? 3 : 2;
+        state.npcs.push(createNPC('stander', otherRight, -110, 0));
+      }
+      if (Math.random() < 0.35) {
+        const leftLane = Math.random() < 0.5 ? 0 : 1;
+        const type = Math.random() < 0.5 ? 'suit' : 'backpack';
+        state.npcs.push(createNPC(type, leftLane, -70, -60));
+      }
+      return;
+    }
+
+    if (mapId === 'taikoo' && Math.random() < 0.34) {
+      const count = Math.random() < 0.55 ? 3 : 2;
+      const startLane = Math.floor(Math.random() * (NUM_LANES - count + 1));
+      for (let i = 0; i < count; i++) {
+        state.npcs.push(createNPC('chatters', startLane + i, -60, -35));
+      }
+      return;
+    }
+
+    const numToSpawn = mapId === 'northpoint'
+      ? (Math.random() < 0.55 ? 2 : 1)
+      : (Math.random() < 0.35 ? 2 : 1);
+
+    const usedLanes = new Set();
+    for (let i = 0; i < numToSpawn; i++) {
+      const lane = Math.floor(Math.random() * NUM_LANES);
+      if (usedLanes.has(lane)) continue;
+      usedLanes.add(lane);
+
+      const r = Math.random();
+      let type = 'suit';
+      if (r < 0.38) type = 'suit';
+      else if (r < 0.72) type = 'backpack';
+      else type = 'grumpy';
+
+      const oncoming = mapId === 'northpoint' && Math.random() < 0.55;
+      const relSpeed = oncoming ? 130 : (type === 'suit' ? 75 : type === 'grumpy' ? -30 : 15);
+      state.npcs.push(createNPC(type, lane, -60 - i * 45, relSpeed));
+    }
+  }
+
+  function createNPC(type, lane, y, relSpeed) {
+    const x = laneCenterX(lane);
+    const base = {
+      type,
+      lane,
+      x,
+      y,
+      w: 44,
+      h: 44,
+      relSpeed: relSpeed * state.npcSpeedMult,
+      hit: false,
+      nearMissed: false,
+      bubbleText: '',
+      bubbleTimer: 0,
+      animPhase: Math.random() * Math.PI * 2,
+      color: '#555'
+    };
+
+    if (type === 'suit') {
+      base.w = 44;
+      base.penalty = 100;
+      base.hitQuote = '趕住去投胎呀？！';
+      base.color = '#243447';
+    } else if (type === 'backpack') {
+      base.w = LANE_W * 1.38;
+      base.penalty = 80;
+      base.hitQuote = '做乜撞我個袋？！';
+      base.color = '#3b6e5c';
+    } else if (type === 'grumpy') {
+      base.w = 46;
+      base.penalty = 150;
+      base.hitQuote = '$#&%*！推乜X嘢呀！';
+      base.color = Math.random() < 0.5 ? '#8e3b46' : '#7b4b94';
+    } else if (type === 'chatters') {
+      base.w = 48;
+      base.penalty = 100;
+      base.hitQuote = '喂！唔好打斷我講八卦！';
+      base.color = '#3d5a80';
+    } else if (type === 'stander') {
+      base.w = 46;
+      base.penalty = 400;
+      base.hitQuote = '喂！電梯唔好推人呀！';
+      base.color = '#4a5568';
+    }
+    return base;
+  }
+
+  function spawnStaff() {
+    const side = Math.random() < 0.5 ? 'left' : 'right';
+    const x = side === 'left' ? TRACK_X + 26 : TRACK_X + TRACK_W - 26;
+    state.staffs.push({
+      side,
+      x,
+      y: -120,
+      zoneH: 210,
+      caughtSprint: false,
+      caughtCrash: false,
+      bubbleText: '',
+      bubbleTimer: 0,
+      batonPhase: 0
+    });
+  }
+
+  function addFloatingText(x, y, text, color = '#ffd400', size = 18) {
+    state.floatingTexts.push({ x, y, text, color, size, life: 1.0, vy: -55 });
+  }
+
+  function triggerShake(mag = 8, dur = 0.25) {
+    state.shakeMag = Math.max(state.shakeMag, mag);
+    state.shakeTimer = Math.max(state.shakeTimer, dur);
+  }
+
+  // =========================================================
+  // 7. Main Update Loop
+  // =========================================================
+  function update(dt) {
+    if (!state || !state.running) return;
+    const p = state.player;
+    const map = state.map;
+
+    state.timeLeft -= dt;
+    if (state.timeLeft <= 5 && state.timeLeft > 0) {
+      state.doorBeepSubTimer -= dt;
+      if (state.doorBeepSubTimer <= 0) {
+        sfx.playDoorBeep();
+        state.doorBeepSubTimer = state.timeLeft <= 2 ? 0.22 : 0.45;
+      }
+    }
+
+    if (state.timeLeft <= 0) {
+      state.timeLeft = 0;
+      endGame(false);
+      return;
+    }
+
+    const onEscalator = isCentralEscalator(state.distance);
+    if (onEscalator && !state.escalatorActive) {
+      state.escalatorBannerTimer = 2.2;
+    }
+    state.escalatorActive = onEscalator;
+    if (state.escalatorBannerTimer > 0) state.escalatorBannerTimer -= dt;
+
+    let taikooBoost = 1 + state.taikooSignCount * 0.08;
+    if (map.id === 'taikoo' && state.distance >= state.nextTaikooSignDist) {
+      state.taikooSignCount++;
+      state.nextTaikooSignDist += 1700;
+      addFloatingText(CANVAS_W / 2, 240, `⚡ 指標牌輪迴加速！x${(1 + state.taikooSignCount * 0.08).toFixed(2)}`, '#00e5ff', 17);
+      sfx.playNearMiss();
+    }
+
+    const escalatorBoost = (onEscalator && p.lane <= 1) ? 2.0 : 1.0;
+    const targetSpeed = (p.isSprinting ? map.baseSprintSpeed : map.baseWalkSpeed) * taikooBoost * escalatorBoost;
+    state.speed += (targetSpeed - state.speed) * Math.min(1, dt * 10);
+    state.distance += state.speed * dt;
+
+    if (state.distance >= map.targetDistance) {
+      state.distance = map.targetDistance;
+      sfx.playOctopus();
+      sfx.playWin();
+      endGame(true);
+      return;
+    }
+
+    const targetX = laneCenterX(p.lane);
+    p.x += (targetX - p.x) * Math.min(1, dt * 20);
+    p.animPhase += dt * (p.isSprinting ? 18 : 10);
+    if (p.invulnTimer > 0) p.invulnTimer -= dt;
+
+    state.footstepTimer -= dt;
+    if (state.footstepTimer <= 0) {
+      sfx.playFootstep(p.isSprinting);
+      state.footstepTimer = p.isSprinting ? 0.17 : 0.30;
+    }
+
+    if (p.bubbleTimer > 0) {
+      p.bubbleTimer -= dt;
+    } else if (p.isSprinting) {
+      p.bubbleText = state.mode === 'morning'
+        ? '我嘅訴求係返工！！'
+        : '放工大過天！唔好阻住我收工！';
+      p.bubbleColor = state.mode === 'morning' ? '#fff7cc' : '#ffd9ec';
+    } else {
+      p.bubbleText = '';
+    }
+
+    state.spawnTimer -= dt;
+    if (state.spawnTimer <= 0 && state.distance < map.targetDistance - 600) {
+      spawnNPCWave();
+      const speedFactor = Math.max(0.55, 320 / Math.max(220, state.speed));
+      state.spawnTimer = map.spawnInterval * speedFactor;
+    }
+
+    if (state.distance >= state.staffSpawnDist && state.distance < map.targetDistance - 700) {
+      spawnStaff();
+      state.staffSpawnDist += map.id === 'northpoint' ? 1900 : 2500;
+    }
+
+    let playerInStaffZone = null;
+    for (let i = state.staffs.length - 1; i >= 0; i--) {
+      const st = state.staffs[i];
+      st.y += state.speed * dt;
+      st.batonPhase += dt * 9;
+      if (st.bubbleTimer > 0) st.bubbleTimer -= dt;
+
+      const inZone = (p.y >= st.y - 10 && p.y <= st.y + st.zoneH);
+      if (inZone) {
+        playerInStaffZone = st;
+        if (p.isSprinting && !st.caughtSprint) {
+          st.caughtSprint = true;
+          state.score = Math.max(0, state.score - 150);
+          state.staffPenaltyCount++;
+          st.bubbleText = '喂！唔好跑呀！好危險㗎！';
+          st.bubbleTimer = 2.0;
+          sfx.playWhistle(false);
+          triggerShake(7, 0.25);
+          addFloatingText(p.x, p.y - 50, '-150 職員警告！', '#ff5252', 18);
+        }
+      }
+
+      if (st.y > CANVAS_H + 140) state.staffs.splice(i, 1);
+    }
+
+    for (let i = state.npcs.length - 1; i >= 0; i--) {
+      const npc = state.npcs[i];
+      npc.y += (state.speed + npc.relSpeed) * dt;
+      npc.animPhase += dt * 7;
+      if (npc.bubbleTimer > 0) npc.bubbleTimer -= dt;
+
+      const dx = Math.abs(p.x - npc.x);
+      const dy = Math.abs(p.y - npc.y);
+      const hitW = (npc.w + 34) * 0.48;
+      const hitH = 38;
+
+      if (!npc.hit && dx < hitW && dy < hitH) {
+        npc.hit = true;
+        state.hitCount++;
+        sfx.playHit();
+
+        if (playerInStaffZone && !playerInStaffZone.caughtCrash) {
+          playerInStaffZone.caughtCrash = true;
+          state.score = Math.max(0, state.score - 400);
+          state.staffPenaltyCount++;
+          playerInStaffZone.bubbleText = '嗶——！撞到人呀！重罰 400 分！';
+          playerInStaffZone.bubbleTimer = 2.2;
+          sfx.playWhistle(true);
+          triggerShake(13, 0.38);
+          addFloatingText(p.x, p.y - 60, '-400 職員吹哨重罰！', '#ff1744', 20);
+        } else if (onEscalator) {
+          state.score = Math.max(0, state.score - 400);
+          state.staffPenaltyCount++;
+          npc.bubbleText = npc.hitQuote;
+          npc.bubbleTimer = 1.8;
+          sfx.playWhistle(true);
+          triggerShake(13, 0.38);
+          addFloatingText(p.x, p.y - 60, '-400 電梯推跌人！', '#ff1744', 20);
+        } else {
+          state.score = Math.max(0, state.score - npc.penalty);
+          npc.bubbleText = npc.hitQuote;
+          npc.bubbleTimer = 1.8;
+          triggerShake(8, 0.22);
+          addFloatingText(p.x, p.y - 50, `-${npc.penalty}`, '#ff5252', 18);
+        }
+
+        npc.x += (npc.x >= p.x ? 26 : -26);
+        p.invulnTimer = 0.45;
+      } else if (!npc.hit && !npc.nearMissed && npc.y > p.y + 18) {
+        npc.nearMissed = true;
+        if (p.isSprinting && dx < hitW + 52) {
+          state.score += 30;
+          state.nearMissCount++;
+          p.bubbleText = '唔該借借！';
+          p.bubbleTimer = 0.85;
+          p.bubbleColor = '#c8ffd4';
+          sfx.playNearMiss();
+          addFloatingText(p.x, p.y - 45, '+30 唔該借借！', '#00e676', 16);
+        }
+      }
+
+      if (npc.y > CANVAS_H + 120) state.npcs.splice(i, 1);
+    }
+
+    for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+      const ft = state.floatingTexts[i];
+      ft.y += ft.vy * dt;
+      ft.life -= dt * 1.15;
+      if (ft.life <= 0) state.floatingTexts.splice(i, 1);
+    }
+
+    if (state.shakeTimer > 0) {
+      state.shakeTimer -= dt;
+      if (state.shakeTimer <= 0) state.shakeMag = 0;
+    }
+
+    hudTime.textContent = `${state.timeLeft.toFixed(1)}s`;
+    hudTime.classList.toggle('danger', state.timeLeft <= 5);
+    hudScore.textContent = Math.round(state.score);
+    const kmh = Math.round((state.speed / 220) * 6.5);
+    hudSpeed.textContent = `${kmh} km/h`;
+    const pct = Math.min(100, (state.distance / map.targetDistance) * 100);
+    progressBar.style.width = `${pct}%`;
+  }
+
+  // =========================================================
+  // 8. Rendering
+  // =========================================================
+  function draw() {
+    if (!state) return;
+    ctx.save();
+
+    if (state.shakeTimer > 0) {
+      const sx = (Math.random() - 0.5) * state.shakeMag * 2;
+      const sy = (Math.random() - 0.5) * state.shakeMag * 2;
+      ctx.translate(sx, sy);
+    }
+
+    drawBackground();
+    drawActiveLaneHighlight();
+    drawFinishLine();
+    drawStaffZones();
+    drawNPCs();
+    drawStaffCharacters();
+    drawPlayer();
+    drawSpeechBubbles();
+    drawFloatingTexts();
+    drawOverlaysOnCanvas();
+
+    ctx.restore();
+  }
+
+  function drawActiveLaneHighlight() {
+    // Subtle lane guide so mobile players see clearly which lane they are targeting
+    const lx = TRACK_X + state.player.lane * LANE_W;
+    ctx.fillStyle = state.player.isSprinting
+      ? 'rgba(255, 212, 0, 0.12)'
+      : 'rgba(0, 117, 194, 0.08)';
+    ctx.fillRect(lx, 0, LANE_W, CANVAS_H);
+  }
+
+  function drawBackground() {
+    const mapId = state.map.id;
+    const scrollY = state.distance % 80;
+    const onEsc = state.escalatorActive;
+
+    if (mapId === 'northpoint') {
+      ctx.fillStyle = '#d8cfc4';
+      ctx.fillRect(TRACK_X, 0, TRACK_W, CANVAS_H);
+    } else if (mapId === 'central') {
+      ctx.fillStyle = onEsc ? '#606d7a' : '#cfd8dc';
+      ctx.fillRect(TRACK_X, 0, TRACK_W, CANVAS_H);
+    } else {
+      ctx.fillStyle = '#eef6fb';
+      ctx.fillRect(TRACK_X, 0, TRACK_W, CANVAS_H);
+    }
+
+    if (onEsc) {
+      ctx.fillStyle = 'rgba(0, 230, 118, 0.14)';
+      ctx.fillRect(TRACK_X, 0, LANE_W * 2, CANVAS_H);
+      ctx.fillStyle = 'rgba(255, 82, 82, 0.10)';
+      ctx.fillRect(TRACK_X + LANE_W * 2, 0, LANE_W * 2, CANVAS_H);
+
+      const stepOffset = (state.distance * 1.15) % 28;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      ctx.lineWidth = 2;
+      for (let y = stepOffset - 28; y < CANVAS_H; y += 28) {
+        ctx.beginPath();
+        ctx.moveTo(TRACK_X + 4, y);
+        ctx.lineTo(TRACK_X + TRACK_W - 4, y);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#ffd400';
+      ctx.fillRect(TRACK_X, 0, 5, CANVAS_H);
+      ctx.fillRect(TRACK_X + TRACK_W - 5, 0, 5, CANVAS_H);
+
+      ctx.fillStyle = '#263238';
+      ctx.fillRect(TRACK_X + LANE_W * 2 - 4, 0, 8, CANVAS_H);
+
+      ctx.fillStyle = 'rgba(0, 230, 118, 0.38)';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.textAlign = 'center';
+      for (let y = (state.distance % 140) - 140; y < CANVAS_H; y += 140) {
+        ctx.fillText('▲ 2x', laneCenterX(0), y);
+        ctx.fillText('▲ 2x', laneCenterX(1), y);
+      }
+    } else {
+      ctx.strokeStyle = mapId === 'taikoo' ? 'rgba(0, 117, 194, 0.10)' : 'rgba(0, 0, 0, 0.08)';
+      ctx.lineWidth = 1;
+      for (let y = scrollY - 80; y < CANVAS_H; y += 80) {
+        ctx.beginPath();
+        ctx.moveTo(TRACK_X, y);
+        ctx.lineTo(TRACK_X + TRACK_W, y);
+        ctx.stroke();
+      }
+    }
+
+    ctx.strokeStyle = onEsc ? 'rgba(255,255,255,0.22)' : 'rgba(0, 0, 0, 0.14)';
+    ctx.setLineDash([16, 16]);
+    ctx.lineDashOffset = -state.distance % 32;
+    ctx.lineWidth = 2;
+    for (let i = 1; i < NUM_LANES; i++) {
+      const lx = TRACK_X + i * LANE_W;
+      ctx.beginPath();
+      ctx.moveTo(lx, 0);
+      ctx.lineTo(lx, CANVAS_H);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    drawWalls(mapId);
+
+    if (mapId === 'taikoo') {
+      const signSpacing = 450;
+      const firstSignIdx = Math.floor(state.distance / signSpacing);
+      for (let idx = firstSignIdx; idx <= firstSignIdx + 2; idx++) {
+        const signWorldY = idx * signSpacing;
+        const screenY = PLAYER_Y - (signWorldY - state.distance);
+        if (screenY > -60 && screenY < CANVAS_H + 60) {
+          ctx.fillStyle = 'rgba(0, 68, 129, 0.88)';
+          ctx.fillRect(TRACK_X + 14, screenY - 16, TRACK_W - 28, 32);
+          ctx.strokeStyle = '#80d8ff';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(TRACK_X + 14, screenY - 16, TRACK_W - 28, 32);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 13px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(TAIKOO_SIGNS[idx % TAIKOO_SIGNS.length], CANVAS_W / 2, screenY + 5);
+        }
+      }
+    }
+  }
+
+  function drawWalls(mapId) {
+    const tileScroll = state.distance % 24;
+    if (mapId === 'northpoint') {
+      ctx.fillStyle = '#d95b16';
+      ctx.fillRect(0, 0, WALL_W, CANVAS_H);
+      ctx.fillRect(CANVAS_W - WALL_W, 0, WALL_W, CANVAS_H);
+
+      ctx.fillStyle = '#f07c32';
+      for (let y = tileScroll - 24; y < CANVAS_H; y += 24) {
+        for (let x = 4; x < WALL_W - 6; x += 15) {
+          ctx.fillRect(x, y, 11, 18);
+          ctx.fillRect(CANVAS_W - WALL_W + x, y, 11, 18);
+        }
+      }
+    } else if (mapId === 'central') {
+      ctx.fillStyle = '#78909c';
+      ctx.fillRect(0, 0, WALL_W, CANVAS_H);
+      ctx.fillRect(CANVAS_W - WALL_W, 0, WALL_W, CANVAS_H);
+      ctx.strokeStyle = '#b0bec5';
+      ctx.lineWidth = 2;
+      for (let y = (state.distance % 90) - 90; y < CANVAS_H; y += 90) {
+        ctx.strokeRect(4, y, WALL_W - 8, 84);
+        ctx.strokeRect(CANVAS_W - WALL_W + 4, y, WALL_W - 8, 84);
+      }
+    } else {
+      ctx.fillStyle = '#b3e5fc';
+      ctx.fillRect(0, 0, WALL_W, CANVAS_H);
+      ctx.fillRect(CANVAS_W - WALL_W, 0, WALL_W, CANVAS_H);
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      for (let y = (state.distance % 110) - 110; y < CANVAS_H; y += 110) {
+        ctx.fillRect(5, y, WALL_W - 10, 95);
+        ctx.fillRect(CANVAS_W - WALL_W + 5, y, WALL_W - 10, 95);
+      }
+    }
+
+    ctx.fillStyle = '#102030';
+    ctx.fillRect(WALL_W - 4, 0, 4, CANVAS_H);
+    ctx.fillRect(CANVAS_W - WALL_W, 0, 4, CANVAS_H);
+  }
+
+  function drawFinishLine() {
+    const distToFinish = state.map.targetDistance - state.distance;
+    const screenY = PLAYER_Y - distToFinish;
+    if (screenY < -80 || screenY > CANVAS_H + 80) return;
+
+    const sq = 24;
+    for (let x = TRACK_X; x < TRACK_X + TRACK_W; x += sq) {
+      const i = Math.floor((x - TRACK_X) / sq);
+      ctx.fillStyle = i % 2 === 0 ? '#ffd400' : '#111';
+      ctx.fillRect(x, screenY - 12, Math.min(sq, TRACK_X + TRACK_W - x), 12);
+      ctx.fillStyle = i % 2 === 0 ? '#111' : '#ffd400';
+      ctx.fillRect(x, screenY, Math.min(sq, TRACK_X + TRACK_W - x), 12);
+    }
+
+    ctx.fillStyle = '#0075c2';
+    ctx.fillRect(TRACK_X + 18, screenY - 46, TRACK_W - 36, 28);
+    ctx.fillStyle = '#ffd400';
+    ctx.font = 'bold 14px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`🏁 ${state.map.finishLabel}`, CANVAS_W / 2, screenY - 27);
+  }
+
+  function drawStaffZones() {
+    for (const st of state.staffs) {
+      const pulse = 0.22 + 0.08 * Math.sin(performance.now() * 0.01);
+      ctx.fillStyle = `rgba(255, 30, 30, ${pulse})`;
+      ctx.fillRect(TRACK_X, st.y, TRACK_W, st.zoneH);
+
+      ctx.strokeStyle = 'rgba(255, 70, 70, 0.85)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 6]);
+      ctx.strokeRect(TRACK_X + 2, st.y, TRACK_W - 4, st.zoneH);
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#ffebee';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('⚠️ 職員視線偵測區：請放手「扮乖步行」！', CANVAS_W / 2, st.y + st.zoneH - 12);
+    }
+  }
+
+  function drawStaffCharacters() {
+    for (const st of state.staffs) {
+      ctx.save();
+      ctx.translate(st.x, st.y);
+
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.beginPath();
+      ctx.ellipse(0, 6, 20, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#d4ff00';
+      ctx.beginPath();
+      ctx.roundRect(-18, -14, 36, 26, 8);
+      ctx.fill();
+      ctx.strokeStyle = '#333';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(-16, -2, 32, 4);
+
+      const wave = Math.sin(st.batonPhase) * 0.5;
+      ctx.save();
+      ctx.translate(st.side === 'left' ? 18 : -18, 0);
+      ctx.rotate(wave);
+      ctx.fillStyle = '#ff1744';
+      ctx.fillRect(-3, -24, 6, 24);
+      ctx.restore();
+
+      ctx.fillStyle = '#f5cba7';
+      ctx.beginPath();
+      ctx.arc(0, -4, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#003b73';
+      ctx.beginPath();
+      ctx.arc(0, -7, 11, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+  }
+
+  function drawNPCs() {
+    for (const npc of state.npcs) {
+      ctx.save();
+      ctx.translate(npc.x, npc.y);
+
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.beginPath();
+      ctx.ellipse(0, 8, npc.w * 0.42, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (npc.type === 'backpack') {
+        ctx.fillStyle = '#c0392b';
+        ctx.beginPath();
+        ctx.roundRect(-npc.w * 0.48, -18, npc.w * 0.96, 30, 10);
+        ctx.fill();
+        ctx.strokeStyle = '#222';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#922b21';
+        ctx.fillRect(-npc.w * 0.4, -12, 16, 18);
+        ctx.fillRect(npc.w * 0.4 - 16, -12, 16, 18);
+      }
+
+      ctx.fillStyle = npc.color;
+      ctx.beginPath();
+      ctx.roundRect(-19, -12, 38, 24, 9);
+      ctx.fill();
+      ctx.strokeStyle = '#1a1a1a';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = npc.type === 'suit' ? '#d7b89c' : '#f5cba7';
+      ctx.beginPath();
+      ctx.arc(0, -2, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = npc.type === 'grumpy' ? '#616161' : '#1c1c1c';
+      ctx.beginPath();
+      ctx.arc(0, -5, 11, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      if (npc.type === 'suit') {
+        ctx.strokeStyle = '#111';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-6, -2); ctx.lineTo(-2, 0);
+        ctx.moveTo(6, -2); ctx.lineTo(2, 0);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawPlayer() {
+    const p = state.player;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+
+    if (p.invulnTimer > 0 && Math.floor(p.invulnTimer * 18) % 2 === 0) {
+      ctx.globalAlpha = 0.55;
+    }
+
+    if (p.isSprinting) {
+      ctx.strokeStyle = 'rgba(255, 212, 0, 0.75)';
+      ctx.lineWidth = 2.5;
+      for (let i = -1; i <= 1; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * 16, 22);
+        ctx.lineTo(i * 16, 44 + Math.random() * 14);
+        ctx.stroke();
+      }
+    }
+
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.beginPath();
+    ctx.ellipse(0, 10, 20, 11, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const swing = Math.sin(p.animPhase) * 9;
+    ctx.fillStyle = '#111';
+    ctx.beginPath();
+    ctx.ellipse(-8, 8 + swing, 6, 8, 0, 0, Math.PI * 2);
+    ctx.ellipse(8, 8 - swing, 6, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.roundRect(-20, -13, 40, 26, 10);
+    ctx.fill();
+    ctx.strokeStyle = '#005ea8';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.fillStyle = '#4e342e';
+    ctx.fillRect(17, -4 - swing * 0.4, 8, 16);
+
+    ctx.fillStyle = '#f5cba7';
+    ctx.beginPath();
+    ctx.arc(0, -3, 13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#222';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#1a1a1a';
+    ctx.beginPath();
+    ctx.arc(0, -6, 12.5, Math.PI * 0.9, Math.PI * 2.1);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawBubble(x, y, text, bgColor = '#ffffff') {
+    if (!text) return;
+    ctx.save();
+    ctx.font = 'bold 13px "PingFang HK", "Noto Sans TC", sans-serif';
+    const padX = 10;
+    const textW = ctx.measureText(text).width;
+    const boxW = textW + padX * 2;
+    const boxH = 26;
+
+    let bx = x - boxW / 2;
+    if (bx < 8) bx = 8;
+    if (bx + boxW > CANVAS_W - 8) bx = CANVAS_W - 8 - boxW;
+    const by = y - boxH - 12;
+
+    ctx.fillStyle = bgColor;
+    ctx.strokeStyle = '#111';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, boxW, boxH, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x - 5, by + boxH);
+    ctx.lineTo(x + 5, by + boxH);
+    ctx.lineTo(x, by + boxH + 7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#111';
+    ctx.textAlign = 'center';
+    ctx.fillText(text, bx + boxW / 2, by + 17);
+    ctx.restore();
+  }
+
+  function drawSpeechBubbles() {
+    for (const npc of state.npcs) {
+      if (npc.bubbleTimer > 0 && npc.bubbleText) {
+        drawBubble(npc.x, npc.y - 14, npc.bubbleText, '#ffecec');
+      }
+    }
+    for (const st of state.staffs) {
+      if (st.bubbleTimer > 0 && st.bubbleText) {
+        drawBubble(st.x, st.y - 16, st.bubbleText, '#fff59d');
+      }
+    }
+    const p = state.player;
+    if (p.bubbleText) {
+      drawBubble(p.x, p.y - 18, p.bubbleText, p.bubbleColor);
+    }
+  }
+
+  function drawFloatingTexts() {
+    for (const ft of state.floatingTexts) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, ft.life);
+      ctx.font = `900 ${ft.size}px "PingFang HK", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = 4;
+      ctx.strokeText(ft.text, ft.x, ft.y);
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.text, ft.x, ft.y);
+      ctx.restore();
+    }
+  }
+
+  function drawOverlaysOnCanvas() {
+    if (state.escalatorBannerTimer > 0) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
+      ctx.fillRect(36, 86, CANVAS_W - 72, 44);
+      ctx.strokeStyle = '#ffd400';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(36, 86, CANVAS_W - 72, 44);
+      ctx.fillStyle = '#ffd400';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🛗 進入超長扶手電梯：左行 2x 加速・右企塞死！', CANVAS_W / 2, 113);
+      ctx.restore();
+    }
+
+    if (state.timeLeft <= 5 && state.timeLeft > 0) {
+      const alpha = 0.25 + 0.2 * Math.sin(performance.now() * 0.02);
+      ctx.strokeStyle = `rgba(255, 23, 68, ${alpha})`;
+      ctx.lineWidth = 14;
+      ctx.strokeRect(0, 0, CANVAS_W, CANVAS_H);
+    }
+  }
+
+  // =========================================================
+  // 9. Game Loop & End Screen
+  // =========================================================
+  function loop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    update(dt);
+    draw();
+    if (state && state.running) {
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  function endGame(won) {
+    state.running = false;
+    touchHint.style.display = 'none';
+
+    const score = Math.round(state.score);
+    let grade = 'F';
+    let title = '港鐵黑名單';
+    let comment = '唔係遲到就係撞到成地人，下次早啲出門口啦！';
+    let gradeColor = '#ff5252';
+
+    if (won) {
+      if (score >= 1000 && state.timeLeft >= 3) {
+        grade = 'S';
+        title = '港鐵傳說・禮貌閃電俠';
+        comment = '全港打工仔嘅典範，快得嚟又有禮貌，職員都讚你乖！';
+        gradeColor = '#ffd400';
+      } else if (score >= 800) {
+        grade = 'A';
+        title = '典型香港打工仔';
+        comment = '準時打卡！雖然有少少急，但都算係合格嘅香港人！';
+        gradeColor = '#00e676';
+      } else if (score >= 550) {
+        grade = 'B';
+        title = '躁底趕時間專員';
+        comment = '沿途撞親唔少人，耳邊好似仲聽到啲消音粗口…';
+        gradeColor = '#40c4ff';
+      } else if (score >= 300) {
+        grade = 'C';
+        title = '月台推土機';
+        comment = '你係返到工，不過成個港島線都俾你撞散晒！';
+        gradeColor = '#ffab40';
+      }
+    }
+
+    const resStatus = document.getElementById('res-status');
+    resStatus.textContent = won
+      ? `🎉 成功衝過【${state.map.finishLabel}】！`
+      : '⏰ 時間到！車門已關／遲到扣人工！';
+    resStatus.className = `result-status ${won ? 'win' : 'lose'}`;
+
+    const resGrade = document.getElementById('res-grade');
+    resGrade.textContent = grade;
+    resGrade.style.color = gradeColor;
+
+    document.getElementById('res-title').textContent = title;
+    document.getElementById('res-comment').textContent = comment;
+    document.getElementById('res-score').textContent = `${score} 分`;
+    document.getElementById('res-time').textContent = `${state.timeLeft.toFixed(1)}s`;
+    document.getElementById('res-nearmiss').textContent = `${state.nearMissCount} 次`;
+    document.getElementById('res-hits').textContent = `${state.hitCount} / ${state.staffPenaltyCount}`;
+
+    resultOverlay.classList.remove('hidden');
+  }
+})();
+</script>
+</body>
+</html>
