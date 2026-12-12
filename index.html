@@ -12,7 +12,6 @@
     --mtr-orange: #e86b24;
     --mtr-red: #d92b2b;
     --mtr-yellow: #ffd400;
-    --mtr-silver: #cfd8dc;
     --bg-dark: #0b0f17;
     --panel-bg: rgba(14, 21, 32, 0.96);
     --text-main: #f5f7fa;
@@ -66,7 +65,7 @@
     display: none;
     background: linear-gradient(180deg, #0b192c 0%, #10243e 100%);
     border-bottom: 3px solid var(--mtr-blue);
-    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 7px;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 7px;
     z-index: 10;
     flex-shrink: 0;
   }
@@ -75,24 +74,24 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin-bottom: 6px;
   }
 
   .hud-map-badge {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     font-weight: 800;
-    font-size: 13px;
+    font-size: 12px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .hud-dot {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     background: var(--mtr-orange);
     flex-shrink: 0;
@@ -101,7 +100,7 @@
 
   .hud-controls-mini {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     flex-shrink: 0;
   }
 
@@ -110,10 +109,15 @@
     border: 1px solid rgba(255, 255, 255, 0.24);
     color: #fff;
     border-radius: 8px;
-    padding: 5px 10px;
-    font-size: 12px;
+    padding: 4px 8px;
+    font-size: 11px;
     cursor: pointer;
-    font-weight: 700;
+    font-weight: 800;
+  }
+  .mini-btn.cam-btn {
+    background: rgba(255, 212, 0, 0.22);
+    border-color: rgba(255, 212, 0, 0.6);
+    color: #ffd400;
   }
   .mini-btn:active { background: rgba(255, 255, 255, 0.3); }
 
@@ -139,7 +143,7 @@
   }
 
   .hud-val {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 900;
     font-variant-numeric: tabular-nums;
     line-height: 1.25;
@@ -157,7 +161,7 @@
 
   .progress-wrap {
     margin-top: 6px;
-    height: 8px;
+    height: 7px;
     background: rgba(255, 255, 255, 0.14);
     border-radius: 99px;
     overflow: hidden;
@@ -187,26 +191,24 @@
     touch-action: none;
   }
 
-  /* Mobile thumb guide bar at bottom */
   #touch-hint {
     position: absolute;
     bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(0, 0, 0, 0.65);
-    color: rgba(255, 255, 255, 0.92);
-    font-size: 12px;
+    background: rgba(0, 0, 0, 0.68);
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 11px;
     font-weight: 700;
-    padding: 6px 14px;
+    padding: 6px 12px;
     border-radius: 99px;
     pointer-events: none;
     white-space: nowrap;
     border: 1px solid rgba(255, 212, 0, 0.45);
     display: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   }
 
-  /* Overlays (Menu & Result) */
+  /* Overlays */
   .overlay {
     position: absolute;
     inset: 0;
@@ -214,23 +216,20 @@
     z-index: 20;
     display: flex;
     flex-direction: column;
-    padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 14px calc(14px + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
 
-  .overlay.hidden {
-    display: none;
-  }
+  .overlay.hidden { display: none; }
 
   .title-banner {
     text-align: center;
-    margin-bottom: 10px;
-    padding: 12px 10px;
+    margin-bottom: 8px;
+    padding: 10px;
     border-radius: 14px;
     background: linear-gradient(135deg, #005ea8 0%, #0075c2 55%, #004178 100%);
     border: 2px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 8px 20px rgba(0, 117, 194, 0.35);
     position: relative;
   }
 
@@ -244,22 +243,21 @@
     background: rgba(0,0,0,0.35);
     padding: 2px 6px;
     border-radius: 4px;
-    letter-spacing: 1px;
     color: #bfe4ff;
   }
 
   .game-title {
-    margin: 6px 0 2px;
-    font-size: 21px;
+    margin: 5px 0 2px;
+    font-size: 20px;
     font-weight: 900;
     color: #ffd400;
     text-shadow: 2px 2px 0 #00274c;
-    line-height: 1.25;
+    line-height: 1.22;
   }
 
   .game-subtitle {
     margin: 0;
-    font-size: 12px;
+    font-size: 11px;
     color: #e2f1ff;
     font-weight: 600;
   }
@@ -268,116 +266,114 @@
     font-size: 12px;
     font-weight: 800;
     color: #8ec5ff;
-    letter-spacing: 0.8px;
-    margin: 8px 0 6px;
+    margin: 8px 0 5px;
   }
 
   .card-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   .choice-card {
     background: rgba(255, 255, 255, 0.06);
     border: 2px solid rgba(255, 255, 255, 0.14);
-    border-radius: 12px;
-    padding: 11px 12px;
+    border-radius: 11px;
+    padding: 9px 11px;
     cursor: pointer;
-    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
     text-align: left;
     color: #fff;
   }
 
-  .choice-card:active {
-    transform: scale(0.98);
-  }
+  .choice-card:active { transform: scale(0.98); }
 
   .choice-card.selected {
     background: rgba(0, 117, 194, 0.28);
     border-color: var(--mtr-yellow);
-    box-shadow: 0 0 0 1px var(--mtr-yellow), 0 4px 14px rgba(255, 212, 0, 0.2);
+    box-shadow: 0 0 0 1px var(--mtr-yellow);
   }
 
   .choice-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
 
-  .choice-name {
-    font-size: 15px;
-    font-weight: 800;
-  }
+  .choice-name { font-size: 14px; font-weight: 800; }
 
   .tag {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
-    padding: 2px 8px;
+    padding: 2px 7px;
     border-radius: 99px;
     background: rgba(255, 255, 255, 0.15);
     color: #ffd400;
   }
 
-  .choice-desc {
-    font-size: 12px;
-    color: #c2d2e4;
-    line-height: 1.38;
-  }
+  .choice-desc { font-size: 11px; color: #c2d2e4; line-height: 1.35; }
 
   .mode-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 7px;
+  }
+
+  .cam-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+
+  .cam-grid .choice-card {
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .cam-grid .choice-name {
+    font-size: 12px;
+    display: block;
+    margin-bottom: 2px;
   }
 
   .controls-info {
-    margin-top: 10px;
+    margin-top: 8px;
     background: rgba(0, 0, 0, 0.34);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 10px;
-    padding: 9px 11px;
-    font-size: 12px;
+    padding: 8px 10px;
+    font-size: 11px;
     color: #d0deee;
-    line-height: 1.45;
+    line-height: 1.42;
   }
-
-  .controls-info b {
-    color: #ffd400;
-  }
+  .controls-info b { color: #ffd400; }
 
   .primary-btn {
-    margin-top: 12px;
+    margin-top: 10px;
     width: 100%;
-    padding: 15px;
+    padding: 14px;
     border: none;
     border-radius: 12px;
     background: linear-gradient(135deg, #ffd400 0%, #ff9d00 100%);
     color: #161616;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 900;
-    letter-spacing: 1px;
     cursor: pointer;
     box-shadow: 0 6px 18px rgba(255, 180, 0, 0.35);
-    transition: transform 0.1s ease;
   }
-
   .primary-btn:active { transform: scale(0.97); }
 
   .secondary-btn {
-    margin-top: 10px;
+    margin-top: 8px;
     width: 100%;
-    padding: 13px;
+    padding: 12px;
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.08);
     color: #fff;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
   }
-  .secondary-btn:active { background: rgba(255, 255, 255, 0.18); }
 
   /* Result Screen */
   .result-card {
@@ -385,14 +381,13 @@
     background: rgba(12, 20, 32, 0.96);
     border: 2px solid rgba(255, 255, 255, 0.18);
     border-radius: 16px;
-    padding: 20px 16px;
+    padding: 18px 16px;
     text-align: center;
   }
 
   .result-status {
     font-size: 13px;
     font-weight: 800;
-    letter-spacing: 0.5px;
     padding: 5px 12px;
     border-radius: 99px;
     display: inline-block;
@@ -401,26 +396,9 @@
   .result-status.win { background: rgba(0, 230, 118, 0.2); color: #00e676; border: 1px solid #00e676; }
   .result-status.lose { background: rgba(255, 77, 77, 0.2); color: #ff6b6b; border: 1px solid #ff6b6b; }
 
-  .grade-badge {
-    font-size: 58px;
-    font-weight: 900;
-    line-height: 1;
-    margin: 6px 0;
-    text-shadow: 0 4px 18px rgba(0,0,0,0.6);
-  }
-
-  .grade-title {
-    font-size: 21px;
-    font-weight: 900;
-    color: #ffd400;
-    margin: 4px 0 6px;
-  }
-
-  .grade-comment {
-    font-size: 13px;
-    color: #b7c9de;
-    margin-bottom: 14px;
-  }
+  .grade-badge { font-size: 56px; font-weight: 900; line-height: 1; margin: 6px 0; }
+  .grade-title { font-size: 20px; font-weight: 900; color: #ffd400; margin: 4px 0 6px; }
+  .grade-comment { font-size: 13px; color: #b7c9de; margin-bottom: 14px; }
 
   .result-stats {
     display: grid;
@@ -428,24 +406,9 @@
     gap: 8px;
     margin-bottom: 14px;
   }
-
-  .stat-item {
-    background: rgba(255, 255, 255, 0.06);
-    border-radius: 10px;
-    padding: 9px;
-  }
-
-  .stat-item .k {
-    font-size: 11px;
-    color: #8fa6c2;
-    display: block;
-  }
-
-  .stat-item .v {
-    font-size: 18px;
-    font-weight: 900;
-    color: #fff;
-  }
+  .stat-item { background: rgba(255, 255, 255, 0.06); border-radius: 10px; padding: 9px; }
+  .stat-item .k { font-size: 11px; color: #8fa6c2; display: block; }
+  .stat-item .v { font-size: 18px; font-weight: 900; color: #fff; }
 </style>
 </head>
 <body>
@@ -458,6 +421,7 @@
         <span id="hud-map-name">北角站短跑路線</span>
       </div>
       <div class="hud-controls-mini">
+        <button class="mini-btn cam-btn" id="btn-cam" title="切換視角">🎥 3D追尾</button>
         <button class="mini-btn" id="btn-mute" title="開關音效">🔊</button>
         <button class="mini-btn" id="btn-menu">主頁</button>
       </div>
@@ -484,14 +448,14 @@
   <!-- Game Canvas -->
   <div id="canvas-wrap">
     <canvas id="game-canvas" width="480" height="720"></canvas>
-    <div id="touch-hint">👆 手指按住左右拖動換線＋衝刺｜放手扮乖步行！</div>
+    <div id="touch-hint">👆 按住左右拖動換線＋衝刺｜放手扮乖｜右上可轉視角</div>
   </div>
 
   <!-- Start Menu Overlay -->
   <div id="menu-overlay" class="overlay">
     <div class="title-banner">
       <div class="game-title">我嘅訴求係返工！<br>港島線極限衝刺</div>
-      <div class="game-subtitle">手機單指極速操作・避開路人與港鐵職員執法</div>
+      <div class="game-subtitle">多視角切換・手機單指極速操作・避開路人與港鐵職員</div>
     </div>
 
     <div class="section-title">📍 一、選擇地點關卡</div>
@@ -501,43 +465,55 @@
           <span class="choice-name">🟧 北角站短跑路線</span>
           <span class="tag">限時 20 秒</span>
         </div>
-        <div class="choice-desc">橙色馬賽克磚牆・超短距離但人潮對沖極密，列車關門警號倒數！</div>
+        <div class="choice-desc">橙色馬賽克磚牆・人潮對沖極密，列車關門警號倒數！</div>
       </button>
       <button class="choice-card" data-map="central">
         <div class="choice-header">
           <span class="choice-name">⬜ 中環站超長電梯</span>
           <span class="tag">限時 45 秒</span>
         </div>
-        <div class="choice-desc">銀色長廊＋並排超長扶手電梯！行左邊雙倍加速，右邊塞死，電梯撞人重罰！</div>
+        <div class="choice-desc">銀色長廊＋並排電梯！左行 2x 加速，右企塞死，電梯撞人重罰！</div>
       </button>
       <button class="choice-card" data-map="taikoo">
         <div class="choice-header">
           <span class="choice-name">⬜ 太古無限輪迴室內行人路</span>
           <span class="tag">限時 60 秒</span>
         </div>
-        <div class="choice-desc">冷氣白光＋無盡太古坊指標牌！每過指標牌加速，小心 3 人並排傾偈陣！</div>
+        <div class="choice-desc">冷氣白光＋無盡太古坊指標牌！過牌加速，小心 3 人並排傾偈陣！</div>
       </button>
     </div>
 
     <div class="section-title">⏰ 二、選擇時段模式</div>
     <div class="mode-grid" id="mode-choices">
       <button class="choice-card selected" data-mode="morning">
-        <div class="choice-header">
-          <span class="choice-name">🌅 朝早返工</span>
-        </div>
-        <div class="choice-desc"><b>08:50</b> 標準人流<br>「我嘅訴求係返工！！」</div>
+        <div class="choice-header"><span class="choice-name">🌅 朝早返工 (08:50)</span></div>
+        <div class="choice-desc">「我嘅訴求係返工！！」</div>
       </button>
       <button class="choice-card" data-mode="evening">
-        <div class="choice-header">
-          <span class="choice-name">🌆 準時放工</span>
-        </div>
-        <div class="choice-desc"><b>18:01</b> NPC 提速 1.3x<br>「放工大過天！」</div>
+        <div class="choice-header"><span class="choice-name">🌆 準時放工 (18:01)</span></div>
+        <div class="choice-desc">NPC 提速 1.3x！「放工大過天！」</div>
+      </button>
+    </div>
+
+    <div class="section-title">🎥 三、選擇鏡頭視角（遊戲中亦可隨時切換）</div>
+    <div class="cam-grid" id="cam-choices">
+      <button class="choice-card selected" data-cam="chase">
+        <span class="choice-name">🎬 3D 追尾</span>
+        <div class="choice-desc">立體衝刺感</div>
+      </button>
+      <button class="choice-card" data-cam="angled">
+        <span class="choice-name">📐 2.5D 斜角</span>
+        <div class="choice-desc">清楚睇路人</div>
+      </button>
+      <button class="choice-card" data-cam="topdown">
+        <span class="choice-name">🦅 高空俯瞰</span>
+        <div class="choice-desc">經典街機</div>
       </button>
     </div>
 
     <div class="controls-info">
-      <b>📱 手機單指玩法：</b><b>手指按住螢幕</b> 即極速衝刺，<b>左右拖動手指</b> 即時切換線道！見到 <b>螢光背心港鐵職員</b> 即刻 <b>放開手指</b>「扮乖步行」！<br>
-      <b>💻 電腦鍵盤：</b><b>← / →</b> 換線，按住 <b>↑</b> 或 <b>空白鍵</b> 衝刺。
+      <b>📱 手機玩法：</b>按住螢幕<b>左右拖動</b>即時換線＋衝刺，見港鐵職員<b>放手扮乖</b>！<br>
+      <b>🎒 路人辨認：</b>西裝友拎<b>公事包💼</b>、背囊怪揹<b>巨型登山背囊🎒</b>（橫跨 1.5 格）、阿叔師奶拎<b>街市紅白藍袋🛍️</b>、傾偈友拎<b>奶茶🧋</b>、電梯右企睇<b>手機📱</b>！
     </div>
 
     <button class="primary-btn" id="btn-start">🚇 嘟八達通・即刻衝刺！</button>
@@ -552,26 +528,14 @@
       <div class="grade-comment" id="res-comment">全港打工仔嘅典範，快得嚟又有禮貌！</div>
 
       <div class="result-stats">
-        <div class="stat-item">
-          <span class="k">香港人素質分</span>
-          <span class="v" id="res-score">1120</span>
-        </div>
-        <div class="stat-item">
-          <span class="k">剩餘時間</span>
-          <span class="v" id="res-time">6.4s</span>
-        </div>
-        <div class="stat-item">
-          <span class="k">唔該借借 (Near Miss)</span>
-          <span class="v" id="res-nearmiss">8 次</span>
-        </div>
-        <div class="stat-item">
-          <span class="k">撞人 / 職員罰單</span>
-          <span class="v" id="res-hits">0 / 0</span>
-        </div>
+        <div class="stat-item"><span class="k">香港人素質分</span><span class="v" id="res-score">1120</span></div>
+        <div class="stat-item"><span class="k">剩餘時間</span><span class="v" id="res-time">6.4s</span></div>
+        <div class="stat-item"><span class="k">唔該借借 (Near Miss)</span><span class="v" id="res-nearmiss">8 次</span></div>
+        <div class="stat-item"><span class="k">撞人 / 職員罰單</span><span class="v" id="res-hits">0 / 0</span></div>
       </div>
 
       <button class="primary-btn" id="btn-retry">🔥 再衝一局</button>
-      <button class="secondary-btn" id="btn-back-menu">📍 轉地圖 / 時段</button>
+      <button class="secondary-btn" id="btn-back-menu">📍 轉地圖 / 時段 / 視角</button>
     </div>
   </div>
 </div>
@@ -581,162 +545,105 @@
   'use strict';
 
   // =========================================================
-  // 1. Web Audio API Synthesizer (Pure JS, zero external files)
+  // 1. Web Audio API Synthesizer
   // =========================================================
   class SoundFX {
-    constructor() {
-      this.ctx = null;
-      this.muted = false;
-    }
-
+    constructor() { this.ctx = null; this.muted = false; }
     init() {
       if (!this.ctx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) this.ctx = new AudioCtx();
       }
-      if (this.ctx && this.ctx.state === 'suspended') {
-        this.ctx.resume();
-      }
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
     }
-
-    toggleMute() {
-      this.muted = !this.muted;
-      return this.muted;
-    }
-
+    toggleMute() { this.muted = !this.muted; return this.muted; }
     playOctopus() {
       if (this.muted || !this.ctx) return;
       const now = this.ctx.currentTime;
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(1180, now);
-      gain.gain.setValueAtTime(0.22, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.17);
+      const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(1180, now);
+      g.gain.setValueAtTime(0.22, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.connect(g); g.connect(this.ctx.destination);
+      osc.start(now); osc.stop(now + 0.17);
     }
-
     playFootstep(sprinting) {
       if (this.muted || !this.ctx) return;
       const now = this.ctx.currentTime;
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
+      const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(sprinting ? 170 : 120, now);
       osc.frequency.exponentialRampToValueAtTime(45, now + 0.045);
-      gain.gain.setValueAtTime(sprinting ? 0.07 : 0.04, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.055);
+      g.gain.setValueAtTime(sprinting ? 0.07 : 0.04, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(g); g.connect(this.ctx.destination);
+      osc.start(now); osc.stop(now + 0.055);
     }
-
     playHit() {
       if (this.muted || !this.ctx) return;
       const now = this.ctx.currentTime;
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
+      const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
       osc.type = 'sawtooth';
       osc.frequency.setValueAtTime(180, now);
       osc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
-      gain.gain.setValueAtTime(0.28, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.25);
+      g.gain.setValueAtTime(0.28, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(g); g.connect(this.ctx.destination);
+      osc.start(now); osc.stop(now + 0.25);
     }
-
     playWhistle(heavy = true) {
       if (this.muted || !this.ctx) return;
-      const now = this.ctx.currentTime;
-      const dur = heavy ? 0.48 : 0.26;
-      const osc = this.ctx.createOscillator();
-      const lfo = this.ctx.createOscillator();
-      const lfoGain = this.ctx.createGain();
-      const gain = this.ctx.createGain();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(heavy ? 3150 : 2750, now);
-      lfo.type = 'sine';
-      lfo.frequency.setValueAtTime(34, now);
-      lfoGain.gain.setValueAtTime(140, now);
-
-      lfo.connect(lfoGain);
-      lfoGain.connect(osc.frequency);
-
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(heavy ? 0.24 : 0.16, now + 0.03);
-      gain.gain.setValueAtTime(heavy ? 0.22 : 0.14, now + dur - 0.06);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-
-      osc.start(now);
-      lfo.start(now);
-      osc.stop(now + dur + 0.02);
-      lfo.stop(now + dur + 0.02);
+      const now = this.ctx.currentTime, dur = heavy ? 0.48 : 0.26;
+      const osc = this.ctx.createOscillator(), lfo = this.ctx.createOscillator();
+      const lfoG = this.ctx.createGain(), g = this.ctx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(heavy ? 3150 : 2750, now);
+      lfo.type = 'sine'; lfo.frequency.setValueAtTime(34, now);
+      lfoG.gain.setValueAtTime(140, now);
+      lfo.connect(lfoG); lfoG.connect(osc.frequency);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(heavy ? 0.24 : 0.16, now + 0.03);
+      g.gain.setValueAtTime(heavy ? 0.22 : 0.14, now + dur - 0.06);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(g); g.connect(this.ctx.destination);
+      osc.start(now); lfo.start(now);
+      osc.stop(now + dur + 0.02); lfo.stop(now + dur + 0.02);
     }
-
     playDoorBeep() {
       if (this.muted || !this.ctx) return;
       const now = this.ctx.currentTime;
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(880, now);
-      gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.12);
+      const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+      osc.type = 'square'; osc.frequency.setValueAtTime(880, now);
+      g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.connect(g); g.connect(this.ctx.destination);
+      osc.start(now); osc.stop(now + 0.12);
     }
-
     playNearMiss() {
       if (this.muted || !this.ctx) return;
       const now = this.ctx.currentTime;
       [660, 990].forEach((freq, i) => {
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now + i * 0.055);
-        gain.gain.setValueAtTime(0.11, now + i * 0.055);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.12);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now + i * 0.055);
-        osc.stop(now + i * 0.055 + 0.13);
+        const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + i * 0.055);
+        g.gain.setValueAtTime(0.11, now + i * 0.055);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.12);
+        osc.connect(g); g.connect(this.ctx.destination);
+        osc.start(now + i * 0.055); osc.stop(now + i * 0.055 + 0.13);
       });
     }
-
     playWin() {
       if (this.muted || !this.ctx) return;
       const now = this.ctx.currentTime;
       [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, now + i * 0.09);
-        gain.gain.setValueAtTime(0.16, now + i * 0.09);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.25);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now + i * 0.09);
-        osc.stop(now + i * 0.09 + 0.26);
+        const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, now + i * 0.09);
+        g.gain.setValueAtTime(0.16, now + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.25);
+        osc.connect(g); g.connect(this.ctx.destination);
+        osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + 0.26);
       });
     }
   }
-
   const sfx = new SoundFX();
 
   // =========================================================
-  // 2. Game Configuration & Constants
+  // 2. Constants & Camera Modes
   // =========================================================
   const CANVAS_W = 480;
   const CANVAS_H = 720;
@@ -745,9 +652,38 @@
   const TRACK_W = CANVAS_W - WALL_W * 2; // 388
   const NUM_LANES = 4;
   const LANE_W = TRACK_W / NUM_LANES; // 97
-  const PLAYER_Y = 555; // Slightly higher so mobile thumb doesn't block player view
+  const PLAYER_Y = 565;
 
   const laneCenterX = (lane) => TRACK_X + LANE_W * (lane + 0.5);
+
+  const CAM_MODES = [
+    { id: 'chase', label: '🎥 3D追尾' },
+    { id: 'angled', label: '📐 2.5D斜角' },
+    { id: 'topdown', label: '🦅 高空俯瞰' }
+  ];
+  let currentCam = 'chase';
+
+  // Project logical (wx, wy) to screen (sx, sy, scale)
+  function project(wx, wy) {
+    if (currentCam === 'topdown') {
+      return { sx: wx, sy: wy, scale: 1 };
+    }
+    if (currentCam === 'angled') {
+      // 2.5D oblique perspective
+      const t = Math.max(0.25, (wy + 160) / (PLAYER_Y + 160));
+      const scale = 0.52 + 0.52 * t;
+      const sx = CANVAS_W / 2 + (wx - CANVAS_W / 2) * scale;
+      const sy = 110 + (wy + 60) * 0.84;
+      return { sx, sy, scale };
+    }
+    // 'chase' 3D behind-the-back perspective
+    const dz = (PLAYER_Y - wy) / 480;
+    const clampedDz = Math.max(-0.32, dz);
+    const scale = 1 / (1 + clampedDz * 2.15);
+    const sx = CANVAS_W / 2 + (wx - CANVAS_W / 2) * scale * 1.15;
+    const sy = 148 + (PLAYER_Y - 148 + 30) * scale;
+    return { sx, sy, scale };
+  }
 
   const MAPS = {
     northpoint: {
@@ -758,9 +694,12 @@
       targetDistance: 5600,
       baseWalkSpeed: 220,
       baseSprintSpeed: 400,
-      spawnInterval: 0.42,
+      spawnInterval: 0.44,
       finishLabel: '北角站 2號月台 列車車門',
-      stationTag: '北角 North Point'
+      skyColor: '#3a1b0c',
+      wallMain: '#d95b16',
+      wallAccent: '#f07c32',
+      floorMain: '#d8cfc4'
     },
     central: {
       id: 'central',
@@ -772,7 +711,10 @@
       baseSprintSpeed: 385,
       spawnInterval: 0.58,
       finishLabel: '中環站 畢打街閘機',
-      stationTag: '中環 Central'
+      skyColor: '#1e2a34',
+      wallMain: '#78909c',
+      wallAccent: '#b0bec5',
+      floorMain: '#cfd8dc'
     },
     taikoo: {
       id: 'taikoo',
@@ -784,7 +726,10 @@
       baseSprintSpeed: 395,
       spawnInterval: 0.62,
       finishLabel: '太古坊 寫字樓大堂',
-      stationTag: '太古坊 Taikoo Place'
+      skyColor: '#103454',
+      wallMain: '#b3e5fc',
+      wallAccent: '#ffffff',
+      floorMain: '#eef6fb'
     }
   };
 
@@ -799,7 +744,7 @@
   ];
 
   // =========================================================
-  // 3. DOM Elements & Menu Selection
+  // 3. DOM Elements & Menu
   // =========================================================
   const canvas = document.getElementById('game-canvas');
   const ctx = canvas.getContext('2d');
@@ -812,12 +757,21 @@
   const hudSpeed = document.getElementById('hud-speed');
   const progressBar = document.getElementById('progress-bar');
   const touchHint = document.getElementById('touch-hint');
+  const btnCam = document.getElementById('btn-cam');
 
   const menuOverlay = document.getElementById('menu-overlay');
   const resultOverlay = document.getElementById('result-overlay');
 
   let selectedMapId = 'northpoint';
   let selectedMode = 'morning';
+
+  function syncCamUI() {
+    const info = CAM_MODES.find(c => c.id === currentCam);
+    btnCam.textContent = info.label;
+    document.querySelectorAll('#cam-choices .choice-card').forEach(b => {
+      b.classList.toggle('selected', b.dataset.cam === currentCam);
+    });
+  }
 
   document.querySelectorAll('#map-choices .choice-card').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -835,30 +789,30 @@
     });
   });
 
+  document.querySelectorAll('#cam-choices .choice-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentCam = btn.dataset.cam;
+      syncCamUI();
+    });
+  });
+
+  btnCam.addEventListener('click', () => {
+    const idx = CAM_MODES.findIndex(c => c.id === currentCam);
+    currentCam = CAM_MODES[(idx + 1) % CAM_MODES.length].id;
+    syncCamUI();
+    if (state && state.running) {
+      const info = CAM_MODES.find(c => c.id === currentCam);
+      addFloatingText(CANVAS_W / 2, 220, `切換視角：${info.label}`, '#ffd400', 18);
+    }
+  });
+
   document.getElementById('btn-mute').addEventListener('click', (e) => {
-    const muted = sfx.toggleMute();
-    e.target.textContent = muted ? '🔇' : '🔊';
+    e.target.textContent = sfx.toggleMute() ? '🔇' : '🔊';
   });
-
-  document.getElementById('btn-menu').addEventListener('click', () => {
-    stopGameToMenu();
-  });
-
-  document.getElementById('btn-start').addEventListener('click', () => {
-    sfx.init();
-    sfx.playOctopus();
-    startGame();
-  });
-
-  document.getElementById('btn-retry').addEventListener('click', () => {
-    sfx.init();
-    sfx.playOctopus();
-    startGame();
-  });
-
-  document.getElementById('btn-back-menu').addEventListener('click', () => {
-    stopGameToMenu();
-  });
+  document.getElementById('btn-menu').addEventListener('click', stopGameToMenu);
+  document.getElementById('btn-start').addEventListener('click', () => { sfx.init(); sfx.playOctopus(); startGame(); });
+  document.getElementById('btn-retry').addEventListener('click', () => { sfx.init(); sfx.playOctopus(); startGame(); });
+  document.getElementById('btn-back-menu').addEventListener('click', stopGameToMenu);
 
   // =========================================================
   // 4. Game State
@@ -904,8 +858,7 @@
       hitCount: 0,
       staffPenaltyCount: 0,
       escalatorActive: false,
-      escalatorBannerTimer: 0,
-      touchActive: false
+      escalatorBannerTimer: 0
     };
   }
 
@@ -923,6 +876,7 @@
     resultOverlay.classList.add('hidden');
     hud.style.display = 'block';
     touchHint.style.display = 'block';
+    syncCamUI();
 
     state = createInitialState();
     hudDot.style.background = state.map.dotColor;
@@ -953,92 +907,64 @@
   function setLaneFromClientX(clientX) {
     if (!state || !state.running) return;
     const rect = canvas.getBoundingClientRect();
-    const canvasX = ((clientX - rect.left) / rect.width) * CANVAS_W;
-    const rel = (canvasX - TRACK_X) / TRACK_W;
+    const rel = (clientX - rect.left) / rect.width;
     const lane = Math.max(0, Math.min(NUM_LANES - 1, Math.floor(rel * NUM_LANES)));
     state.player.lane = lane;
   }
 
-  // Keyboard support
   window.addEventListener('keydown', (e) => {
     if (!state || !state.running) return;
-    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
-      e.preventDefault();
-      moveLane(-1);
-    } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
-      e.preventDefault();
-      moveLane(1);
-    } else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') {
-      e.preventDefault();
-      state.player.isSprinting = true;
-    }
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); moveLane(-1); }
+    else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); moveLane(1); }
+    else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') { e.preventDefault(); state.player.isSprinting = true; }
+    else if (e.key === 'c' || e.key === 'C') { btnCam.click(); }
   });
-
   window.addEventListener('keyup', (e) => {
-    if (!state) return;
-    if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') {
+    if (state && (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ')) {
       state.player.isSprinting = false;
     }
   });
 
-  // Mobile-first Touch & Pointer Drag (手指按住左右移動即時跟隨 + 衝刺)
   canvas.addEventListener('touchstart', (e) => {
     if (!state || !state.running) return;
     e.preventDefault();
     sfx.init();
-    const t = e.touches[0];
-    state.touchActive = true;
     state.player.isSprinting = true;
-    setLaneFromClientX(t.clientX);
+    setLaneFromClientX(e.touches[0].clientX);
   }, { passive: false });
 
   canvas.addEventListener('touchmove', (e) => {
     if (!state || !state.running) return;
     e.preventDefault();
-    const t = e.touches[0];
-    setLaneFromClientX(t.clientX);
+    setLaneFromClientX(e.touches[0].clientX);
   }, { passive: false });
 
   canvas.addEventListener('touchend', (e) => {
-    if (!state) return;
-    if (e.touches.length === 0) {
-      state.touchActive = false;
-      state.player.isSprinting = false;
-    }
+    if (state && e.touches.length === 0) state.player.isSprinting = false;
   });
-
   canvas.addEventListener('touchcancel', () => {
-    if (state) {
-      state.touchActive = false;
-      state.player.isSprinting = false;
-    }
+    if (state) state.player.isSprinting = false;
   });
 
-  // Mouse drag support too (for testing mobile drag on desktop)
   let mouseDown = false;
   canvas.addEventListener('mousedown', (e) => {
     if (!state || !state.running) return;
     sfx.init();
     mouseDown = true;
-    state.touchActive = true;
     state.player.isSprinting = true;
     setLaneFromClientX(e.clientX);
   });
   window.addEventListener('mousemove', (e) => {
-    if (!mouseDown || !state || !state.running) return;
-    setLaneFromClientX(e.clientX);
+    if (mouseDown && state && state.running) setLaneFromClientX(e.clientX);
   });
   window.addEventListener('mouseup', () => {
     if (!mouseDown) return;
     mouseDown = false;
-    if (state) {
-      state.touchActive = false;
-      state.player.isSprinting = false;
-    }
+    if (state) state.player.isSprinting = false;
   });
 
   // =========================================================
-  // 6. Spawning NPCs & MTR Staff
+  // 6. Spawning
   // =========================================================
   function spawnNPCWave() {
     const mapId = state.map.id;
@@ -1048,13 +974,11 @@
       const rightLane = Math.random() < 0.5 ? 2 : 3;
       state.npcs.push(createNPC('stander', rightLane, -60, 0));
       if (Math.random() < 0.65) {
-        const otherRight = rightLane === 2 ? 3 : 2;
-        state.npcs.push(createNPC('stander', otherRight, -110, 0));
+        state.npcs.push(createNPC('stander', rightLane === 2 ? 3 : 2, -110, 0));
       }
       if (Math.random() < 0.35) {
         const leftLane = Math.random() < 0.5 ? 0 : 1;
-        const type = Math.random() < 0.5 ? 'suit' : 'backpack';
-        state.npcs.push(createNPC(type, leftLane, -70, -60));
+        state.npcs.push(createNPC(Math.random() < 0.5 ? 'suit' : 'backpack', leftLane, -70, -60));
       }
       return;
     }
@@ -1069,8 +993,8 @@
     }
 
     const numToSpawn = mapId === 'northpoint'
-      ? (Math.random() < 0.55 ? 2 : 1)
-      : (Math.random() < 0.35 ? 2 : 1);
+      ? (Math.random() < 0.52 ? 2 : 1)
+      : (Math.random() < 0.34 ? 2 : 1);
 
     const usedLanes = new Set();
     for (let i = 0; i < numToSpawn; i++) {
@@ -1079,11 +1003,7 @@
       usedLanes.add(lane);
 
       const r = Math.random();
-      let type = 'suit';
-      if (r < 0.38) type = 'suit';
-      else if (r < 0.72) type = 'backpack';
-      else type = 'grumpy';
-
+      let type = r < 0.38 ? 'suit' : r < 0.72 ? 'backpack' : 'grumpy';
       const oncoming = mapId === 'northpoint' && Math.random() < 0.55;
       const relSpeed = oncoming ? 130 : (type === 'suit' ? 75 : type === 'grumpy' ? -30 : 15);
       state.npcs.push(createNPC(type, lane, -60 - i * 45, relSpeed));
@@ -1093,46 +1013,42 @@
   function createNPC(type, lane, y, relSpeed) {
     const x = laneCenterX(lane);
     const base = {
-      type,
-      lane,
-      x,
-      y,
-      w: 44,
-      h: 44,
+      type, lane, x, y,
+      w: 44, h: 44,
       relSpeed: relSpeed * state.npcSpeedMult,
-      hit: false,
-      nearMissed: false,
-      bubbleText: '',
-      bubbleTimer: 0,
+      hit: false, nearMissed: false,
+      bubbleText: '', bubbleTimer: 0,
       animPhase: Math.random() * Math.PI * 2,
-      color: '#555'
+      color: '#555',
+      itemLabel: ''
     };
 
     if (type === 'suit') {
-      base.w = 44;
-      base.penalty = 100;
+      base.w = 44; base.penalty = 100;
       base.hitQuote = '趕住去投胎呀？！';
-      base.color = '#243447';
+      base.color = '#1f2d3d';
+      base.itemLabel = '💼 西裝友';
     } else if (type === 'backpack') {
-      base.w = LANE_W * 1.38;
+      base.w = LANE_W * 1.38; // 橫跨 1.5 條線道
       base.penalty = 80;
       base.hitQuote = '做乜撞我個袋？！';
-      base.color = '#3b6e5c';
+      base.color = '#2e5e4e';
+      base.itemLabel = '🎒 巨型背囊';
     } else if (type === 'grumpy') {
-      base.w = 46;
-      base.penalty = 150;
+      base.w = 46; base.penalty = 150;
       base.hitQuote = '$#&%*！推乜X嘢呀！';
-      base.color = Math.random() < 0.5 ? '#8e3b46' : '#7b4b94';
+      base.color = Math.random() < 0.5 ? '#9c3648' : '#7b4b94';
+      base.itemLabel = '🛍️ 躁底阿叔/師奶';
     } else if (type === 'chatters') {
-      base.w = 48;
-      base.penalty = 100;
+      base.w = 48; base.penalty = 100;
       base.hitQuote = '喂！唔好打斷我講八卦！';
       base.color = '#3d5a80';
+      base.itemLabel = '🧋 傾偈友';
     } else if (type === 'stander') {
-      base.w = 46;
-      base.penalty = 400;
+      base.w = 46; base.penalty = 400;
       base.hitQuote = '喂！電梯唔好推人呀！';
       base.color = '#4a5568';
+      base.itemLabel = '📱 右企睇手機';
     }
     return base;
   }
@@ -1141,15 +1057,9 @@
     const side = Math.random() < 0.5 ? 'left' : 'right';
     const x = side === 'left' ? TRACK_X + 26 : TRACK_X + TRACK_W - 26;
     state.staffs.push({
-      side,
-      x,
-      y: -120,
-      zoneH: 210,
-      caughtSprint: false,
-      caughtCrash: false,
-      bubbleText: '',
-      bubbleTimer: 0,
-      batonPhase: 0
+      side, x, y: -120, zoneH: 210,
+      caughtSprint: false, caughtCrash: false,
+      bubbleText: '', bubbleTimer: 0, batonPhase: 0
     });
   }
 
@@ -1163,7 +1073,7 @@
   }
 
   // =========================================================
-  // 7. Main Update Loop
+  // 7. Update
   // =========================================================
   function update(dt) {
     if (!state || !state.running) return;
@@ -1178,17 +1088,10 @@
         state.doorBeepSubTimer = state.timeLeft <= 2 ? 0.22 : 0.45;
       }
     }
-
-    if (state.timeLeft <= 0) {
-      state.timeLeft = 0;
-      endGame(false);
-      return;
-    }
+    if (state.timeLeft <= 0) { state.timeLeft = 0; endGame(false); return; }
 
     const onEscalator = isCentralEscalator(state.distance);
-    if (onEscalator && !state.escalatorActive) {
-      state.escalatorBannerTimer = 2.2;
-    }
+    if (onEscalator && !state.escalatorActive) state.escalatorBannerTimer = 2.2;
     state.escalatorActive = onEscalator;
     if (state.escalatorBannerTimer > 0) state.escalatorBannerTimer -= dt;
 
@@ -1196,7 +1099,7 @@
     if (map.id === 'taikoo' && state.distance >= state.nextTaikooSignDist) {
       state.taikooSignCount++;
       state.nextTaikooSignDist += 1700;
-      addFloatingText(CANVAS_W / 2, 240, `⚡ 指標牌輪迴加速！x${(1 + state.taikooSignCount * 0.08).toFixed(2)}`, '#00e5ff', 17);
+      addFloatingText(CANVAS_W / 2, 230, `⚡ 指標牌輪迴加速！x${(1 + state.taikooSignCount * 0.08).toFixed(2)}`, '#00e5ff', 17);
       sfx.playNearMiss();
     }
 
@@ -1207,8 +1110,7 @@
 
     if (state.distance >= map.targetDistance) {
       state.distance = map.targetDistance;
-      sfx.playOctopus();
-      sfx.playWin();
+      sfx.playOctopus(); sfx.playWin();
       endGame(true);
       return;
     }
@@ -1227,9 +1129,7 @@
     if (p.bubbleTimer > 0) {
       p.bubbleTimer -= dt;
     } else if (p.isSprinting) {
-      p.bubbleText = state.mode === 'morning'
-        ? '我嘅訴求係返工！！'
-        : '放工大過天！唔好阻住我收工！';
+      p.bubbleText = state.mode === 'morning' ? '我嘅訴求係返工！！' : '放工大過天！唔好阻住我收工！';
       p.bubbleColor = state.mode === 'morning' ? '#fff7cc' : '#ffd9ec';
     } else {
       p.bubbleText = '';
@@ -1238,8 +1138,7 @@
     state.spawnTimer -= dt;
     if (state.spawnTimer <= 0 && state.distance < map.targetDistance - 600) {
       spawnNPCWave();
-      const speedFactor = Math.max(0.55, 320 / Math.max(220, state.speed));
-      state.spawnTimer = map.spawnInterval * speedFactor;
+      state.spawnTimer = map.spawnInterval * Math.max(0.55, 320 / Math.max(220, state.speed));
     }
 
     if (state.distance >= state.staffSpawnDist && state.distance < map.targetDistance - 700) {
@@ -1254,8 +1153,7 @@
       st.batonPhase += dt * 9;
       if (st.bubbleTimer > 0) st.bubbleTimer -= dt;
 
-      const inZone = (p.y >= st.y - 10 && p.y <= st.y + st.zoneH);
-      if (inZone) {
+      if (p.y >= st.y - 10 && p.y <= st.y + st.zoneH) {
         playerInStaffZone = st;
         if (p.isSprinting && !st.caughtSprint) {
           st.caughtSprint = true;
@@ -1265,10 +1163,9 @@
           st.bubbleTimer = 2.0;
           sfx.playWhistle(false);
           triggerShake(7, 0.25);
-          addFloatingText(p.x, p.y - 50, '-150 職員警告！', '#ff5252', 18);
+          addFloatingText(CANVAS_W / 2, 420, '-150 職員警告！', '#ff5252', 18);
         }
       }
-
       if (st.y > CANVAS_H + 140) state.staffs.splice(i, 1);
     }
 
@@ -1288,6 +1185,7 @@
         state.hitCount++;
         sfx.playHit();
 
+        const pScr = project(p.x, p.y);
         if (playerInStaffZone && !playerInStaffZone.caughtCrash) {
           playerInStaffZone.caughtCrash = true;
           state.score = Math.max(0, state.score - 400);
@@ -1296,7 +1194,7 @@
           playerInStaffZone.bubbleTimer = 2.2;
           sfx.playWhistle(true);
           triggerShake(13, 0.38);
-          addFloatingText(p.x, p.y - 60, '-400 職員吹哨重罰！', '#ff1744', 20);
+          addFloatingText(pScr.sx, pScr.sy - 60, '-400 職員吹哨重罰！', '#ff1744', 20);
         } else if (onEscalator) {
           state.score = Math.max(0, state.score - 400);
           state.staffPenaltyCount++;
@@ -1304,13 +1202,13 @@
           npc.bubbleTimer = 1.8;
           sfx.playWhistle(true);
           triggerShake(13, 0.38);
-          addFloatingText(p.x, p.y - 60, '-400 電梯推跌人！', '#ff1744', 20);
+          addFloatingText(pScr.sx, pScr.sy - 60, '-400 電梯推跌人！', '#ff1744', 20);
         } else {
           state.score = Math.max(0, state.score - npc.penalty);
           npc.bubbleText = npc.hitQuote;
           npc.bubbleTimer = 1.8;
           triggerShake(8, 0.22);
-          addFloatingText(p.x, p.y - 50, `-${npc.penalty}`, '#ff5252', 18);
+          addFloatingText(pScr.sx, pScr.sy - 50, `-${npc.penalty}`, '#ff5252', 18);
         }
 
         npc.x += (npc.x >= p.x ? 26 : -26);
@@ -1324,7 +1222,8 @@
           p.bubbleTimer = 0.85;
           p.bubbleColor = '#c8ffd4';
           sfx.playNearMiss();
-          addFloatingText(p.x, p.y - 45, '+30 唔該借借！', '#00e676', 16);
+          const pScr = project(p.x, p.y);
+          addFloatingText(pScr.sx, pScr.sy - 45, '+30 唔該借借！', '#00e676', 16);
         }
       }
 
@@ -1337,7 +1236,6 @@
       ft.life -= dt * 1.15;
       if (ft.life <= 0) state.floatingTexts.splice(i, 1);
     }
-
     if (state.shakeTimer > 0) {
       state.shakeTimer -= dt;
       if (state.shakeTimer <= 0) state.shakeMag = 0;
@@ -1346,32 +1244,52 @@
     hudTime.textContent = `${state.timeLeft.toFixed(1)}s`;
     hudTime.classList.toggle('danger', state.timeLeft <= 5);
     hudScore.textContent = Math.round(state.score);
-    const kmh = Math.round((state.speed / 220) * 6.5);
-    hudSpeed.textContent = `${kmh} km/h`;
-    const pct = Math.min(100, (state.distance / map.targetDistance) * 100);
-    progressBar.style.width = `${pct}%`;
+    hudSpeed.textContent = `${Math.round((state.speed / 220) * 6.5)} km/h`;
+    progressBar.style.width = `${Math.min(100, (state.distance / map.targetDistance) * 100)}%`;
   }
 
   // =========================================================
-  // 8. Rendering
+  // 8. Multi-Angle Rendering
   // =========================================================
+  function drawQuad(x1, y1, x2, y2, fill, stroke = null) {
+    const tl = project(x1, y1);
+    const tr = project(x2, y1);
+    const br = project(x2, y2);
+    const bl = project(x1, y2);
+    ctx.beginPath();
+    ctx.moveTo(tl.sx, tl.sy);
+    ctx.lineTo(tr.sx, tr.sy);
+    ctx.lineTo(br.sx, br.sy);
+    ctx.lineTo(bl.sx, bl.sy);
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
+  }
+
   function draw() {
     if (!state) return;
     ctx.save();
-
     if (state.shakeTimer > 0) {
-      const sx = (Math.random() - 0.5) * state.shakeMag * 2;
-      const sy = (Math.random() - 0.5) * state.shakeMag * 2;
-      ctx.translate(sx, sy);
+      ctx.translate((Math.random() - 0.5) * state.shakeMag * 2, (Math.random() - 0.5) * state.shakeMag * 2);
     }
 
-    drawBackground();
-    drawActiveLaneHighlight();
+    drawCorridor();
     drawFinishLine();
     drawStaffZones();
-    drawNPCs();
-    drawStaffCharacters();
-    drawPlayer();
+
+    // Depth-sort all entities (NPCs, Staff, Player) back-to-front by y
+    const drawList = [];
+    for (const npc of state.npcs) drawList.push({ y: npc.y, kind: 'npc', obj: npc });
+    for (const st of state.staffs) drawList.push({ y: st.y, kind: 'staff', obj: st });
+    drawList.push({ y: state.player.y, kind: 'player', obj: state.player });
+    drawList.sort((a, b) => a.y - b.y);
+
+    for (const item of drawList) {
+      if (item.kind === 'npc') drawNPC(item.obj);
+      else if (item.kind === 'staff') drawStaffChar(item.obj);
+      else drawPlayerChar(item.obj);
+    }
+
     drawSpeechBubbles();
     drawFloatingTexts();
     drawOverlaysOnCanvas();
@@ -1379,395 +1297,447 @@
     ctx.restore();
   }
 
-  function drawActiveLaneHighlight() {
-    // Subtle lane guide so mobile players see clearly which lane they are targeting
-    const lx = TRACK_X + state.player.lane * LANE_W;
-    ctx.fillStyle = state.player.isSprinting
-      ? 'rgba(255, 212, 0, 0.12)'
-      : 'rgba(0, 117, 194, 0.08)';
-    ctx.fillRect(lx, 0, LANE_W, CANVAS_H);
-  }
-
-  function drawBackground() {
-    const mapId = state.map.id;
-    const scrollY = state.distance % 80;
+  function drawCorridor() {
+    const map = state.map;
     const onEsc = state.escalatorActive;
+    const yTop = currentCam === 'topdown' ? 0 : -140;
+    const yBot = CANVAS_H + 40;
 
-    if (mapId === 'northpoint') {
-      ctx.fillStyle = '#d8cfc4';
-      ctx.fillRect(TRACK_X, 0, TRACK_W, CANVAS_H);
-    } else if (mapId === 'central') {
-      ctx.fillStyle = onEsc ? '#606d7a' : '#cfd8dc';
-      ctx.fillRect(TRACK_X, 0, TRACK_W, CANVAS_H);
+    // Ceiling / Horizon backdrop for 3D / 2.5D views
+    ctx.fillStyle = map.skyColor;
+    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+    // Side Walls (drawn as big perspective trapezoids in 3D/2.5D)
+    if (currentCam === 'topdown') {
+      ctx.fillStyle = map.wallMain;
+      ctx.fillRect(0, 0, WALL_W, CANVAS_H);
+      ctx.fillRect(CANVAS_W - WALL_W, 0, WALL_W, CANVAS_H);
+      const tileScroll = state.distance % 24;
+      ctx.fillStyle = map.wallAccent;
+      for (let y = tileScroll - 24; y < CANVAS_H; y += 24) {
+        ctx.fillRect(8, y, WALL_W - 16, 16);
+        ctx.fillRect(CANVAS_W - WALL_W + 8, y, WALL_W - 16, 16);
+      }
     } else {
-      ctx.fillStyle = '#eef6fb';
-      ctx.fillRect(TRACK_X, 0, TRACK_W, CANVAS_H);
-    }
+      // Left & Right 3D corridor walls rising from track edges
+      const tl = project(TRACK_X, yTop), bl = project(TRACK_X, yBot);
+      const tr = project(TRACK_X + TRACK_W, yTop), br = project(TRACK_X + TRACK_W, yBot);
 
-    if (onEsc) {
-      ctx.fillStyle = 'rgba(0, 230, 118, 0.14)';
-      ctx.fillRect(TRACK_X, 0, LANE_W * 2, CANVAS_H);
-      ctx.fillStyle = 'rgba(255, 82, 82, 0.10)';
-      ctx.fillRect(TRACK_X + LANE_W * 2, 0, LANE_W * 2, CANVAS_H);
+      ctx.fillStyle = map.wallMain;
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(tl.sx, tl.sy); ctx.lineTo(bl.sx, bl.sy); ctx.lineTo(0, CANVAS_H);
+      ctx.closePath(); ctx.fill();
 
-      const stepOffset = (state.distance * 1.15) % 28;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      ctx.beginPath();
+      ctx.moveTo(CANVAS_W, 0); ctx.lineTo(tr.sx, tr.sy); ctx.lineTo(br.sx, br.sy); ctx.lineTo(CANVAS_W, CANVAS_H);
+      ctx.closePath(); ctx.fill();
+
+      // Scrolling wall vertical stripes for speed sensation
+      ctx.strokeStyle = map.wallAccent;
       ctx.lineWidth = 2;
-      for (let y = stepOffset - 28; y < CANVAS_H; y += 28) {
-        ctx.beginPath();
-        ctx.moveTo(TRACK_X + 4, y);
-        ctx.lineTo(TRACK_X + TRACK_W - 4, y);
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = '#ffd400';
-      ctx.fillRect(TRACK_X, 0, 5, CANVAS_H);
-      ctx.fillRect(TRACK_X + TRACK_W - 5, 0, 5, CANVAS_H);
-
-      ctx.fillStyle = '#263238';
-      ctx.fillRect(TRACK_X + LANE_W * 2 - 4, 0, 8, CANVAS_H);
-
-      ctx.fillStyle = 'rgba(0, 230, 118, 0.38)';
-      ctx.font = 'bold 20px sans-serif';
-      ctx.textAlign = 'center';
-      for (let y = (state.distance % 140) - 140; y < CANVAS_H; y += 140) {
-        ctx.fillText('▲ 2x', laneCenterX(0), y);
-        ctx.fillText('▲ 2x', laneCenterX(1), y);
-      }
-    } else {
-      ctx.strokeStyle = mapId === 'taikoo' ? 'rgba(0, 117, 194, 0.10)' : 'rgba(0, 0, 0, 0.08)';
-      ctx.lineWidth = 1;
-      for (let y = scrollY - 80; y < CANVAS_H; y += 80) {
-        ctx.beginPath();
-        ctx.moveTo(TRACK_X, y);
-        ctx.lineTo(TRACK_X + TRACK_W, y);
-        ctx.stroke();
+      const wallStep = 90;
+      const offset = state.distance % wallStep;
+      for (let wy = yTop + offset; wy < yBot; wy += wallStep) {
+        const pl = project(TRACK_X, wy);
+        const pr = project(TRACK_X + TRACK_W, wy);
+        ctx.beginPath(); ctx.moveTo(pl.sx, pl.sy); ctx.lineTo(pl.sx, pl.sy - 180 * pl.scale); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pr.sx, pr.sy); ctx.lineTo(pr.sx, pr.sy - 180 * pr.scale); ctx.stroke();
       }
     }
 
-    ctx.strokeStyle = onEsc ? 'rgba(255,255,255,0.22)' : 'rgba(0, 0, 0, 0.14)';
-    ctx.setLineDash([16, 16]);
-    ctx.lineDashOffset = -state.distance % 32;
+    // Main Floor
+    drawQuad(TRACK_X, yTop, TRACK_X + TRACK_W, yBot, onEsc ? '#606d7a' : map.floorMain);
+
+    // Active Lane Highlight
+    const activeX = TRACK_X + state.player.lane * LANE_W;
+    drawQuad(
+      activeX, yTop, activeX + LANE_W, yBot,
+      state.player.isSprinting ? 'rgba(255, 212, 0, 0.16)' : 'rgba(0, 117, 194, 0.10)'
+    );
+
+    // Escalator Left (2x) vs Right (Stand)
+    if (onEsc) {
+      drawQuad(TRACK_X, yTop, TRACK_X + LANE_W * 2, yBot, 'rgba(0, 230, 118, 0.16)');
+      drawQuad(TRACK_X + LANE_W * 2, yTop, TRACK_X + TRACK_W, yBot, 'rgba(255, 82, 82, 0.12)');
+      // Escalator steps
+      const stepOff = (state.distance * 1.15) % 34;
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.lineWidth = 2;
+      for (let wy = yTop + stepOff; wy < yBot; wy += 34) {
+        const l = project(TRACK_X, wy), r = project(TRACK_X + TRACK_W, wy);
+        ctx.beginPath(); ctx.moveTo(l.sx, l.sy); ctx.lineTo(r.sx, r.sy); ctx.stroke();
+      }
+      // Yellow safety edges & center handrail
+      drawQuad(TRACK_X, yTop, TRACK_X + 6, yBot, '#ffd400');
+      drawQuad(TRACK_X + TRACK_W - 6, yTop, TRACK_X + TRACK_W, yBot, '#ffd400');
+      drawQuad(TRACK_X + LANE_W * 2 - 4, yTop, TRACK_X + LANE_W * 2 + 4, yBot, '#263238');
+    } else {
+      // Floor horizontal tiles
+      const tileOff = state.distance % 80;
+      ctx.strokeStyle = map.id === 'taikoo' ? 'rgba(0,117,194,0.12)' : 'rgba(0,0,0,0.09)';
+      ctx.lineWidth = 1.5;
+      for (let wy = yTop + tileOff; wy < yBot; wy += 80) {
+        const l = project(TRACK_X, wy), r = project(TRACK_X + TRACK_W, wy);
+        ctx.beginPath(); ctx.moveTo(l.sx, l.sy); ctx.lineTo(r.sx, r.sy); ctx.stroke();
+      }
+    }
+
+    // Lane Divider Lines
+    ctx.strokeStyle = onEsc ? 'rgba(255,255,255,0.26)' : 'rgba(0,0,0,0.18)';
     ctx.lineWidth = 2;
+    ctx.setLineDash([14, 14]);
+    ctx.lineDashOffset = -state.distance % 28;
     for (let i = 1; i < NUM_LANES; i++) {
       const lx = TRACK_X + i * LANE_W;
-      ctx.beginPath();
-      ctx.moveTo(lx, 0);
-      ctx.lineTo(lx, CANVAS_H);
-      ctx.stroke();
+      const t = project(lx, yTop), b = project(lx, yBot);
+      ctx.beginPath(); ctx.moveTo(t.sx, t.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
     }
     ctx.setLineDash([]);
 
-    drawWalls(mapId);
-
-    if (mapId === 'taikoo') {
+    // Taikoo overhead signs
+    if (map.id === 'taikoo') {
       const signSpacing = 450;
-      const firstSignIdx = Math.floor(state.distance / signSpacing);
-      for (let idx = firstSignIdx; idx <= firstSignIdx + 2; idx++) {
-        const signWorldY = idx * signSpacing;
-        const screenY = PLAYER_Y - (signWorldY - state.distance);
-        if (screenY > -60 && screenY < CANVAS_H + 60) {
-          ctx.fillStyle = 'rgba(0, 68, 129, 0.88)';
-          ctx.fillRect(TRACK_X + 14, screenY - 16, TRACK_W - 28, 32);
+      const firstIdx = Math.floor(state.distance / signSpacing);
+      for (let idx = firstIdx; idx <= firstIdx + 3; idx++) {
+        const wy = PLAYER_Y - (idx * signSpacing - state.distance);
+        if (wy > -140 && wy < CANVAS_H) {
+          const pL = project(TRACK_X + 12, wy);
+          const pR = project(TRACK_X + TRACK_W - 12, wy);
+          const lift = currentCam === 'topdown' ? 0 : 75 * pL.scale;
+          const h = Math.max(12, 30 * pL.scale);
+          ctx.fillStyle = 'rgba(0, 68, 129, 0.9)';
+          ctx.fillRect(pL.sx, pL.sy - lift - h / 2, pR.sx - pL.sx, h);
           ctx.strokeStyle = '#80d8ff';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(TRACK_X + 14, screenY - 16, TRACK_W - 28, 32);
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 13px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(TAIKOO_SIGNS[idx % TAIKOO_SIGNS.length], CANVAS_W / 2, screenY + 5);
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(pL.sx, pL.sy - lift - h / 2, pR.sx - pL.sx, h);
+          if (pL.scale > 0.45) {
+            ctx.fillStyle = '#fff';
+            ctx.font = `bold ${Math.round(13 * pL.scale)}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.fillText(TAIKOO_SIGNS[idx % TAIKOO_SIGNS.length], (pL.sx + pR.sx) / 2, pL.sy - lift + 4 * pL.scale);
+          }
         }
       }
     }
-  }
-
-  function drawWalls(mapId) {
-    const tileScroll = state.distance % 24;
-    if (mapId === 'northpoint') {
-      ctx.fillStyle = '#d95b16';
-      ctx.fillRect(0, 0, WALL_W, CANVAS_H);
-      ctx.fillRect(CANVAS_W - WALL_W, 0, WALL_W, CANVAS_H);
-
-      ctx.fillStyle = '#f07c32';
-      for (let y = tileScroll - 24; y < CANVAS_H; y += 24) {
-        for (let x = 4; x < WALL_W - 6; x += 15) {
-          ctx.fillRect(x, y, 11, 18);
-          ctx.fillRect(CANVAS_W - WALL_W + x, y, 11, 18);
-        }
-      }
-    } else if (mapId === 'central') {
-      ctx.fillStyle = '#78909c';
-      ctx.fillRect(0, 0, WALL_W, CANVAS_H);
-      ctx.fillRect(CANVAS_W - WALL_W, 0, WALL_W, CANVAS_H);
-      ctx.strokeStyle = '#b0bec5';
-      ctx.lineWidth = 2;
-      for (let y = (state.distance % 90) - 90; y < CANVAS_H; y += 90) {
-        ctx.strokeRect(4, y, WALL_W - 8, 84);
-        ctx.strokeRect(CANVAS_W - WALL_W + 4, y, WALL_W - 8, 84);
-      }
-    } else {
-      ctx.fillStyle = '#b3e5fc';
-      ctx.fillRect(0, 0, WALL_W, CANVAS_H);
-      ctx.fillRect(CANVAS_W - WALL_W, 0, WALL_W, CANVAS_H);
-      ctx.fillStyle = 'rgba(255,255,255,0.65)';
-      for (let y = (state.distance % 110) - 110; y < CANVAS_H; y += 110) {
-        ctx.fillRect(5, y, WALL_W - 10, 95);
-        ctx.fillRect(CANVAS_W - WALL_W + 5, y, WALL_W - 10, 95);
-      }
-    }
-
-    ctx.fillStyle = '#102030';
-    ctx.fillRect(WALL_W - 4, 0, 4, CANVAS_H);
-    ctx.fillRect(CANVAS_W - WALL_W, 0, 4, CANVAS_H);
   }
 
   function drawFinishLine() {
-    const distToFinish = state.map.targetDistance - state.distance;
-    const screenY = PLAYER_Y - distToFinish;
-    if (screenY < -80 || screenY > CANVAS_H + 80) return;
-
-    const sq = 24;
-    for (let x = TRACK_X; x < TRACK_X + TRACK_W; x += sq) {
-      const i = Math.floor((x - TRACK_X) / sq);
-      ctx.fillStyle = i % 2 === 0 ? '#ffd400' : '#111';
-      ctx.fillRect(x, screenY - 12, Math.min(sq, TRACK_X + TRACK_W - x), 12);
-      ctx.fillStyle = i % 2 === 0 ? '#111' : '#ffd400';
-      ctx.fillRect(x, screenY, Math.min(sq, TRACK_X + TRACK_W - x), 12);
-    }
-
+    const wy = PLAYER_Y - (state.map.targetDistance - state.distance);
+    if (wy < -140 || wy > CANVAS_H + 60) return;
+    drawQuad(TRACK_X, wy - 14, TRACK_X + TRACK_W, wy + 14, '#ffd400', '#111');
+    const pC = project(CANVAS_W / 2, wy);
+    const lift = currentCam === 'topdown' ? 28 : 70 * pC.scale;
     ctx.fillStyle = '#0075c2';
-    ctx.fillRect(TRACK_X + 18, screenY - 46, TRACK_W - 36, 28);
+    const bw = 260 * pC.scale, bh = 28 * pC.scale;
+    ctx.fillRect(pC.sx - bw / 2, pC.sy - lift - bh / 2, bw, bh);
     ctx.fillStyle = '#ffd400';
-    ctx.font = 'bold 14px sans-serif';
+    ctx.font = `bold ${Math.max(10, Math.round(14 * pC.scale))}px sans-serif`;
     ctx.textAlign = 'center';
-    ctx.fillText(`🏁 ${state.map.finishLabel}`, CANVAS_W / 2, screenY - 27);
+    ctx.fillText(`🏁 ${state.map.finishLabel}`, pC.sx, pC.sy - lift + 5 * pC.scale);
   }
 
   function drawStaffZones() {
     for (const st of state.staffs) {
       const pulse = 0.22 + 0.08 * Math.sin(performance.now() * 0.01);
-      ctx.fillStyle = `rgba(255, 30, 30, ${pulse})`;
-      ctx.fillRect(TRACK_X, st.y, TRACK_W, st.zoneH);
-
-      ctx.strokeStyle = 'rgba(255, 70, 70, 0.85)';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([8, 6]);
-      ctx.strokeRect(TRACK_X + 2, st.y, TRACK_W - 4, st.zoneH);
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = '#ffebee';
-      ctx.font = 'bold 12px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('⚠️ 職員視線偵測區：請放手「扮乖步行」！', CANVAS_W / 2, st.y + st.zoneH - 12);
+      drawQuad(TRACK_X, st.y, TRACK_X + TRACK_W, st.y + st.zoneH, `rgba(255, 30, 30, ${pulse})`, 'rgba(255, 80, 80, 0.85)');
+      const pTxt = project(CANVAS_W / 2, st.y + st.zoneH - 18);
+      if (pTxt.scale > 0.4) {
+        ctx.fillStyle = '#ffebee';
+        ctx.font = `bold ${Math.round(12 * pTxt.scale)}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('⚠️ 職員視線偵測區：請放手「扮乖步行」！', pTxt.sx, pTxt.sy);
+      }
     }
   }
 
-  function drawStaffCharacters() {
-    for (const st of state.staffs) {
-      ctx.save();
-      ctx.translate(st.x, st.y);
+  // Draw upright 2.5D / 3D character OR crisp top-down character with clear accessories!
+  function drawNPC(npc) {
+    const pt = project(npc.x, npc.y);
+    const s = pt.scale;
+    if (s < 0.22) return;
 
-      ctx.fillStyle = 'rgba(0,0,0,0.28)';
-      ctx.beginPath();
-      ctx.ellipse(0, 6, 20, 12, 0, 0, Math.PI * 2);
-      ctx.fill();
+    ctx.save();
+    ctx.translate(pt.sx, pt.sy);
+    ctx.scale(s, s);
 
-      ctx.fillStyle = '#d4ff00';
-      ctx.beginPath();
-      ctx.roundRect(-18, -14, 36, 26, 8);
-      ctx.fill();
-      ctx.strokeStyle = '#333';
-      ctx.lineWidth = 2;
-      ctx.stroke();
+    // Ground shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.beginPath();
+    ctx.ellipse(0, 6, npc.w * 0.44, 11, 0, 0, Math.PI * 2);
+    ctx.fill();
 
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(-16, -2, 32, 4);
+    const is3D = currentCam !== 'topdown';
+    const bob = Math.abs(Math.sin(npc.animPhase)) * 4;
 
-      const wave = Math.sin(st.batonPhase) * 0.5;
-      ctx.save();
-      ctx.translate(st.side === 'left' ? 18 : -18, 0);
-      ctx.rotate(wave);
-      ctx.fillStyle = '#ff1744';
-      ctx.fillRect(-3, -24, 6, 24);
-      ctx.restore();
+    if (is3D) {
+      // === UPRIGHT 2.5D / 3D CHARACTER (Super clear body & items!) ===
+      // Legs
+      const legSwing = Math.sin(npc.animPhase) * 5;
+      ctx.fillStyle = '#1e272e';
+      ctx.fillRect(-11, -14 + legSwing * 0.5, 8, 18);
+      ctx.fillRect(3, -14 - legSwing * 0.5, 8, 18);
 
-      ctx.fillStyle = '#f5cba7';
-      ctx.beginPath();
-      ctx.arc(0, -4, 11, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#003b73';
-      ctx.beginPath();
-      ctx.arc(0, -7, 11, Math.PI, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
-    }
-  }
-
-  function drawNPCs() {
-    for (const npc of state.npcs) {
-      ctx.save();
-      ctx.translate(npc.x, npc.y);
-
-      ctx.fillStyle = 'rgba(0,0,0,0.22)';
-      ctx.beginPath();
-      ctx.ellipse(0, 8, npc.w * 0.42, 12, 0, 0, Math.PI * 2);
-      ctx.fill();
-
+      // Giant Backpack behind/around torso (Clearly spans 1.5 lanes!)
       if (npc.type === 'backpack') {
-        ctx.fillStyle = '#c0392b';
+        const bw = npc.w * 0.94;
+        ctx.fillStyle = '#d63031';
         ctx.beginPath();
-        ctx.roundRect(-npc.w * 0.48, -18, npc.w * 0.96, 30, 10);
+        ctx.roundRect(-bw / 2, -52 - bob, bw, 40, 11);
         ctx.fill();
-        ctx.strokeStyle = '#222';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.fillStyle = '#922b21';
-        ctx.fillRect(-npc.w * 0.4, -12, 16, 18);
-        ctx.fillRect(npc.w * 0.4 - 16, -12, 16, 18);
+        ctx.strokeStyle = '#111'; ctx.lineWidth = 2.5; ctx.stroke();
+        // Top flap + zipper + side water bottle
+        ctx.fillStyle = '#ff7675';
+        ctx.fillRect(-bw / 2 + 8, -46 - bob, bw - 16, 8);
+        ctx.fillStyle = '#dfe6e9';
+        ctx.fillRect(-bw / 2 + 12, -32 - bob, bw - 24, 3); // zipper
+        ctx.fillStyle = '#0984e3'; // water bottle on side
+        ctx.fillRect(bw / 2 - 12, -36 - bob, 9, 18);
       }
 
+      // Torso
       ctx.fillStyle = npc.color;
       ctx.beginPath();
-      ctx.roundRect(-19, -12, 38, 24, 9);
+      ctx.roundRect(-18, -44 - bob, 36, 32, 8);
       ctx.fill();
-      ctx.strokeStyle = '#1a1a1a';
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke();
 
+      // Specific character details & held items
+      if (npc.type === 'suit') {
+        // White shirt V + red tie + Briefcase in hand
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.moveTo(-6, -44 - bob); ctx.lineTo(6, -44 - bob); ctx.lineTo(0, -30 - bob); ctx.fill();
+        ctx.fillStyle = '#e74c3c';
+        ctx.fillRect(-2, -42 - bob, 4, 14);
+        // Briefcase
+        ctx.fillStyle = '#5d4037';
+        ctx.fillRect(18, -26 - bob, 16, 14);
+        ctx.strokeRect(18, -26 - bob, 16, 14);
+      } else if (npc.type === 'grumpy') {
+        // Red-white-blue shopping bag
+        ctx.fillStyle = '#1e88e5';
+        ctx.fillRect(-34, -26 - bob, 16, 18);
+        ctx.fillStyle = '#e53935';
+        ctx.fillRect(-34, -20 - bob, 16, 5);
+        ctx.strokeRect(-34, -26 - bob, 16, 18);
+      } else if (npc.type === 'chatters') {
+        // Iced milk tea cup in hand
+        ctx.fillStyle = '#d4a373';
+        ctx.fillRect(18, -34 - bob, 9, 14);
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(17, -36 - bob, 11, 4);
+      } else if (npc.type === 'stander') {
+        // Glowing smartphone held in front
+        ctx.fillStyle = '#222';
+        ctx.fillRect(-7, -34 - bob, 14, 18);
+        ctx.fillStyle = '#80d8ff';
+        ctx.fillRect(-5, -32 - bob, 10, 14);
+      }
+
+      // Head
       ctx.fillStyle = npc.type === 'suit' ? '#d7b89c' : '#f5cba7';
       ctx.beginPath();
-      ctx.arc(0, -2, 12, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
+      ctx.arc(0, -56 - bob, 13, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
 
-      ctx.fillStyle = npc.type === 'grumpy' ? '#616161' : '#1c1c1c';
+      // Hair
+      ctx.fillStyle = npc.type === 'grumpy' ? '#757575' : '#1c1c1c';
       ctx.beginPath();
-      ctx.arc(0, -5, 11, Math.PI, Math.PI * 2);
+      ctx.arc(0, -60 - bob, 12.5, Math.PI, Math.PI * 2);
       ctx.fill();
+
+      // Angry eyes for suit / grumpy
+      if (npc.type === 'suit' || npc.type === 'grumpy') {
+        ctx.strokeStyle = '#111'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-6, -57 - bob); ctx.lineTo(-2, -55 - bob);
+        ctx.moveTo(6, -57 - bob); ctx.lineTo(2, -55 - bob);
+        ctx.stroke();
+      }
+    } else {
+      // === TOP-DOWN CHARACTER (Upgraded with clear items) ===
+      if (npc.type === 'backpack') {
+        ctx.fillStyle = '#d63031';
+        ctx.beginPath();
+        ctx.roundRect(-npc.w * 0.48, -18, npc.w * 0.96, 32, 10);
+        ctx.fill(); ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#ff7675';
+        ctx.fillRect(-npc.w * 0.4, -12, npc.w * 0.8, 6);
+      }
+      ctx.fillStyle = npc.color;
+      ctx.beginPath(); ctx.roundRect(-19, -12, 38, 24, 9); ctx.fill();
+      ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke();
 
       if (npc.type === 'suit') {
-        ctx.strokeStyle = '#111';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(-6, -2); ctx.lineTo(-2, 0);
-        ctx.moveTo(6, -2); ctx.lineTo(2, 0);
-        ctx.stroke();
+        ctx.fillStyle = '#5d4037'; ctx.fillRect(19, -6, 10, 16);
+      } else if (npc.type === 'grumpy') {
+        ctx.fillStyle = '#1e88e5'; ctx.fillRect(-30, -8, 12, 16);
+      } else if (npc.type === 'stander') {
+        ctx.fillStyle = '#80d8ff'; ctx.fillRect(-5, -20, 10, 8);
       }
 
-      ctx.restore();
-    }
-  }
-
-  function drawPlayer() {
-    const p = state.player;
-    ctx.save();
-    ctx.translate(p.x, p.y);
-
-    if (p.invulnTimer > 0 && Math.floor(p.invulnTimer * 18) % 2 === 0) {
-      ctx.globalAlpha = 0.55;
+      ctx.fillStyle = npc.type === 'suit' ? '#d7b89c' : '#f5cba7';
+      ctx.beginPath(); ctx.arc(0, -2, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
 
-    if (p.isSprinting) {
-      ctx.strokeStyle = 'rgba(255, 212, 0, 0.75)';
-      ctx.lineWidth = 2.5;
-      for (let i = -1; i <= 1; i++) {
-        ctx.beginPath();
-        ctx.moveTo(i * 16, 22);
-        ctx.lineTo(i * 16, 44 + Math.random() * 14);
-        ctx.stroke();
-      }
+    // Clear small item/role pill tag above NPC when close enough so you ALWAYS know what they carry!
+    if (s > 0.55) {
+      const tagY = is3D ? -78 - bob : -24;
+      ctx.font = 'bold 11px "PingFang HK", sans-serif';
+      const tw = ctx.measureText(npc.itemLabel).width + 10;
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+      ctx.beginPath();
+      ctx.roundRect(-tw / 2, tagY - 12, tw, 17, 6);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.textAlign = 'center';
+      ctx.fillText(npc.itemLabel, 0, tagY);
     }
-
-    ctx.fillStyle = 'rgba(0,0,0,0.3)';
-    ctx.beginPath();
-    ctx.ellipse(0, 10, 20, 11, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    const swing = Math.sin(p.animPhase) * 9;
-    ctx.fillStyle = '#111';
-    ctx.beginPath();
-    ctx.ellipse(-8, 8 + swing, 6, 8, 0, 0, Math.PI * 2);
-    ctx.ellipse(8, 8 - swing, 6, 8, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.roundRect(-20, -13, 40, 26, 10);
-    ctx.fill();
-    ctx.strokeStyle = '#005ea8';
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-
-    ctx.fillStyle = '#4e342e';
-    ctx.fillRect(17, -4 - swing * 0.4, 8, 16);
-
-    ctx.fillStyle = '#f5cba7';
-    ctx.beginPath();
-    ctx.arc(0, -3, 13, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#222';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    ctx.fillStyle = '#1a1a1a';
-    ctx.beginPath();
-    ctx.arc(0, -6, 12.5, Math.PI * 0.9, Math.PI * 2.1);
-    ctx.fill();
 
     ctx.restore();
   }
 
-  function drawBubble(x, y, text, bgColor = '#ffffff') {
+  function drawStaffChar(st) {
+    const pt = project(st.x, st.y);
+    const s = pt.scale;
+    if (s < 0.22) return;
+
+    ctx.save();
+    ctx.translate(pt.sx, pt.sy);
+    ctx.scale(s, s);
+
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.beginPath(); ctx.ellipse(0, 6, 20, 10, 0, 0, Math.PI * 2); ctx.fill();
+
+    const is3D = currentCam !== 'topdown';
+    if (is3D) {
+      ctx.fillStyle = '#1a237e';
+      ctx.fillRect(-10, -14, 7, 18); ctx.fillRect(3, -14, 7, 18);
+      ctx.fillStyle = '#d4ff00';
+      ctx.beginPath(); ctx.roundRect(-18, -44, 36, 32, 8); ctx.fill();
+      ctx.strokeStyle = '#222'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.fillRect(-17, -30, 34, 5);
+      // Waving red baton
+      ctx.save();
+      ctx.translate(st.side === 'left' ? 18 : -18, -34);
+      ctx.rotate(Math.sin(st.batonPhase) * 0.55);
+      ctx.fillStyle = '#ff1744'; ctx.fillRect(-3, -24, 6, 24);
+      ctx.restore();
+      ctx.fillStyle = '#f5cba7'; ctx.beginPath(); ctx.arc(0, -56, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#003b73'; ctx.beginPath(); ctx.arc(0, -60, 12.5, Math.PI, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.fillStyle = '#d4ff00';
+      ctx.beginPath(); ctx.roundRect(-18, -14, 36, 26, 8); ctx.fill();
+      ctx.strokeStyle = '#222'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.fillRect(-16, -2, 32, 4);
+      ctx.save();
+      ctx.translate(st.side === 'left' ? 18 : -18, 0);
+      ctx.rotate(Math.sin(st.batonPhase) * 0.5);
+      ctx.fillStyle = '#ff1744'; ctx.fillRect(-3, -24, 6, 24);
+      ctx.restore();
+      ctx.fillStyle = '#f5cba7'; ctx.beginPath(); ctx.arc(0, -4, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#003b73'; ctx.beginPath(); ctx.arc(0, -7, 11, Math.PI, Math.PI * 2); ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  function drawPlayerChar(p) {
+    const pt = project(p.x, p.y);
+    ctx.save();
+    ctx.translate(pt.sx, pt.sy);
+    ctx.scale(pt.scale, pt.scale);
+
+    if (p.invulnTimer > 0 && Math.floor(p.invulnTimer * 18) % 2 === 0) ctx.globalAlpha = 0.55;
+
+    if (p.isSprinting) {
+      ctx.strokeStyle = 'rgba(255, 212, 0, 0.8)';
+      ctx.lineWidth = 2.5;
+      for (let i = -1; i <= 1; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * 16, 18);
+        ctx.lineTo(i * 16, 40 + Math.random() * 14);
+        ctx.stroke();
+      }
+    }
+
+    ctx.fillStyle = 'rgba(0,0,0,0.32)';
+    ctx.beginPath(); ctx.ellipse(0, 8, 22, 11, 0, 0, Math.PI * 2); ctx.fill();
+
+    const is3D = currentCam !== 'topdown';
+    const swing = Math.sin(p.animPhase) * 8;
+    const bob = Math.abs(Math.sin(p.animPhase)) * 5;
+
+    if (is3D) {
+      // Back-view upright runner
+      ctx.fillStyle = '#1c2833';
+      ctx.fillRect(-12, -16 + swing * 0.6, 9, 22);
+      ctx.fillRect(3, -16 - swing * 0.6, 9, 22);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.roundRect(-20, -48 - bob, 40, 34, 9); ctx.fill();
+      ctx.strokeStyle = '#005ea8'; ctx.lineWidth = 2.5; ctx.stroke();
+      // Briefcase in right hand
+      ctx.fillStyle = '#4e342e';
+      ctx.fillRect(20, -28 - bob - swing * 0.4, 14, 15);
+      // Head (back of hair)
+      ctx.fillStyle = '#1a1a1a';
+      ctx.beginPath(); ctx.arc(0, -60 - bob, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.stroke();
+    } else {
+      ctx.fillStyle = '#111';
+      ctx.beginPath();
+      ctx.ellipse(-8, 8 + swing, 6, 8, 0, 0, Math.PI * 2);
+      ctx.ellipse(8, 8 - swing, 6, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.roundRect(-20, -13, 40, 26, 10); ctx.fill();
+      ctx.strokeStyle = '#005ea8'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = '#4e342e'; ctx.fillRect(17, -4 - swing * 0.4, 8, 16);
+      ctx.fillStyle = '#f5cba7'; ctx.beginPath(); ctx.arc(0, -3, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#222'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#1a1a1a'; ctx.beginPath(); ctx.arc(0, -6, 12.5, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  function drawBubble(sx, sy, text, bgColor = '#ffffff') {
     if (!text) return;
     ctx.save();
     ctx.font = 'bold 13px "PingFang HK", "Noto Sans TC", sans-serif';
-    const padX = 10;
     const textW = ctx.measureText(text).width;
-    const boxW = textW + padX * 2;
-    const boxH = 26;
-
-    let bx = x - boxW / 2;
+    const boxW = textW + 20, boxH = 26;
+    let bx = sx - boxW / 2;
     if (bx < 8) bx = 8;
     if (bx + boxW > CANVAS_W - 8) bx = CANVAS_W - 8 - boxW;
-    const by = y - boxH - 12;
+    const by = sy - boxH - 10;
 
-    ctx.fillStyle = bgColor;
-    ctx.strokeStyle = '#111';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.roundRect(bx, by, boxW, boxH, 8);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(x - 5, by + boxH);
-    ctx.lineTo(x + 5, by + boxH);
-    ctx.lineTo(x, by + boxH + 7);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#111';
-    ctx.textAlign = 'center';
+    ctx.fillStyle = bgColor; ctx.strokeStyle = '#111'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(bx, by, boxW, boxH, 8); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx - 5, by + boxH); ctx.lineTo(sx + 5, by + boxH); ctx.lineTo(sx, by + boxH + 7); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#111'; ctx.textAlign = 'center';
     ctx.fillText(text, bx + boxW / 2, by + 17);
     ctx.restore();
   }
 
   function drawSpeechBubbles() {
+    const lift = currentCam === 'topdown' ? 18 : 78;
     for (const npc of state.npcs) {
       if (npc.bubbleTimer > 0 && npc.bubbleText) {
-        drawBubble(npc.x, npc.y - 14, npc.bubbleText, '#ffecec');
+        const pt = project(npc.x, npc.y);
+        drawBubble(pt.sx, pt.sy - lift * pt.scale, npc.bubbleText, '#ffecec');
       }
     }
     for (const st of state.staffs) {
       if (st.bubbleTimer > 0 && st.bubbleText) {
-        drawBubble(st.x, st.y - 16, st.bubbleText, '#fff59d');
+        const pt = project(st.x, st.y);
+        drawBubble(pt.sx, pt.sy - lift * pt.scale, st.bubbleText, '#fff59d');
       }
     }
     const p = state.player;
     if (p.bubbleText) {
-      drawBubble(p.x, p.y - 18, p.bubbleText, p.bubbleColor);
+      const pt = project(p.x, p.y);
+      drawBubble(pt.sx, pt.sy - (currentCam === 'topdown' ? 22 : 82) * pt.scale, p.bubbleText, p.bubbleColor);
     }
   }
 
@@ -1777,8 +1747,7 @@
       ctx.globalAlpha = Math.max(0, ft.life);
       ctx.font = `900 ${ft.size}px "PingFang HK", sans-serif`;
       ctx.textAlign = 'center';
-      ctx.strokeStyle = '#000';
-      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#000'; ctx.lineWidth = 4;
       ctx.strokeText(ft.text, ft.x, ft.y);
       ctx.fillStyle = ft.color;
       ctx.fillText(ft.text, ft.x, ft.y);
@@ -1789,18 +1758,14 @@
   function drawOverlaysOnCanvas() {
     if (state.escalatorBannerTimer > 0) {
       ctx.save();
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
-      ctx.fillRect(36, 86, CANVAS_W - 72, 44);
-      ctx.strokeStyle = '#ffd400';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(36, 86, CANVAS_W - 72, 44);
-      ctx.fillStyle = '#ffd400';
-      ctx.font = 'bold 14px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('🛗 進入超長扶手電梯：左行 2x 加速・右企塞死！', CANVAS_W / 2, 113);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.78)';
+      ctx.fillRect(34, 84, CANVAS_W - 68, 44);
+      ctx.strokeStyle = '#ffd400'; ctx.lineWidth = 2;
+      ctx.strokeRect(34, 84, CANVAS_W - 68, 44);
+      ctx.fillStyle = '#ffd400'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('🛗 進入超長扶手電梯：左行 2x 加速・右企塞死！', CANVAS_W / 2, 111);
       ctx.restore();
     }
-
     if (state.timeLeft <= 5 && state.timeLeft > 0) {
       const alpha = 0.25 + 0.2 * Math.sin(performance.now() * 0.02);
       ctx.strokeStyle = `rgba(255, 23, 68, ${alpha})`;
@@ -1810,16 +1775,14 @@
   }
 
   // =========================================================
-  // 9. Game Loop & End Screen
+  // 9. Loop & End Screen
   // =========================================================
   function loop(ts) {
     const dt = Math.min(0.05, (ts - lastTs) / 1000);
     lastTs = ts;
     update(dt);
     draw();
-    if (state && state.running) {
-      rafId = requestAnimationFrame(loop);
-    }
+    if (state && state.running) rafId = requestAnimationFrame(loop);
   }
 
   function endGame(won) {
@@ -1827,44 +1790,25 @@
     touchHint.style.display = 'none';
 
     const score = Math.round(state.score);
-    let grade = 'F';
-    let title = '港鐵黑名單';
-    let comment = '唔係遲到就係撞到成地人，下次早啲出門口啦！';
-    let gradeColor = '#ff5252';
+    let grade = 'F', title = '港鐵黑名單', comment = '唔係遲到就係撞到成地人，下次早啲出門口啦！', gradeColor = '#ff5252';
 
     if (won) {
       if (score >= 1000 && state.timeLeft >= 3) {
-        grade = 'S';
-        title = '港鐵傳說・禮貌閃電俠';
-        comment = '全港打工仔嘅典範，快得嚟又有禮貌，職員都讚你乖！';
-        gradeColor = '#ffd400';
+        grade = 'S'; title = '港鐵傳說・禮貌閃電俠'; comment = '全港打工仔嘅典範，快得嚟又有禮貌，職員都讚你乖！'; gradeColor = '#ffd400';
       } else if (score >= 800) {
-        grade = 'A';
-        title = '典型香港打工仔';
-        comment = '準時打卡！雖然有少少急，但都算係合格嘅香港人！';
-        gradeColor = '#00e676';
+        grade = 'A'; title = '典型香港打工仔'; comment = '準時打卡！雖然有少少急，但都算係合格嘅香港人！'; gradeColor = '#00e676';
       } else if (score >= 550) {
-        grade = 'B';
-        title = '躁底趕時間專員';
-        comment = '沿途撞親唔少人，耳邊好似仲聽到啲消音粗口…';
-        gradeColor = '#40c4ff';
+        grade = 'B'; title = '躁底趕時間專員'; comment = '沿途撞親唔少人，耳邊好似仲聽到啲消音粗口…'; gradeColor = '#40c4ff';
       } else if (score >= 300) {
-        grade = 'C';
-        title = '月台推土機';
-        comment = '你係返到工，不過成個港島線都俾你撞散晒！';
-        gradeColor = '#ffab40';
+        grade = 'C'; title = '月台推土機'; comment = '你係返到工，不過成個港島線都俾你撞散晒！'; gradeColor = '#ffab40';
       }
     }
 
     const resStatus = document.getElementById('res-status');
-    resStatus.textContent = won
-      ? `🎉 成功衝過【${state.map.finishLabel}】！`
-      : '⏰ 時間到！車門已關／遲到扣人工！';
+    resStatus.textContent = won ? `🎉 成功衝過【${state.map.finishLabel}】！` : '⏰ 時間到！車門已關／遲到扣人工！';
     resStatus.className = `result-status ${won ? 'win' : 'lose'}`;
-
     const resGrade = document.getElementById('res-grade');
-    resGrade.textContent = grade;
-    resGrade.style.color = gradeColor;
+    resGrade.textContent = grade; resGrade.style.color = gradeColor;
 
     document.getElementById('res-title').textContent = title;
     document.getElementById('res-comment').textContent = comment;
@@ -1872,7 +1816,6 @@
     document.getElementById('res-time').textContent = `${state.timeLeft.toFixed(1)}s`;
     document.getElementById('res-nearmiss').textContent = `${state.nearMissCount} 次`;
     document.getElementById('res-hits').textContent = `${state.hitCount} / ${state.staffPenaltyCount}`;
-
     resultOverlay.classList.remove('hidden');
   }
 })();
